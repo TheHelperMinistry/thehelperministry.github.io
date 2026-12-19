@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var navItems = [
     { label: "Home", href: "/index.html#promo", matchPaths: ["/", "/index.html"] },
     { label: "About", href: "/about.html", matchPaths: ["/about.html"] },
-    { label: "9-Year Bible", href: "/devotional.html", matchPaths: ["/devotional.html"] },
+    { label: "10-Year Bible", href: "/devotional.html", matchPaths: ["/devotional.html"] },
     { label: "AI Seminar", href: "/seminar.html", matchPaths: ["/seminar.html"] }
   ];
 
