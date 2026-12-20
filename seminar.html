@@ -519,48 +519,6 @@
         color: #2c5282;
       }
 
-      /* 한계와 가능성 비교 박스 */
-      .demo-reality-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        margin-top: 1.75rem;
-      }
-
-      .reality-box {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 1.4rem 1.5rem;
-      }
-
-      .reality-box.done {
-        border-top: 3px solid #2b6cb0;
-      }
-
-      .reality-box.limit {
-        border-top: 3px solid #dd9d71;
-      }
-
-      .reality-box h4 {
-        font-size: 14.5px;
-        font-weight: 700;
-        color: #1b2a4a;
-        margin: 0 0 0.75rem;
-      }
-
-      .reality-box ul {
-        margin: 0;
-        padding-left: 1.15rem;
-        font-size: 13.5px;
-        line-height: 1.7;
-        color: var(--color-text-secondary);
-      }
-
-      .reality-box li {
-        margin-bottom: 0.4rem;
-      }
-
       .demo-download-row {
         margin-top: 1.75rem;
         text-align: center;
@@ -585,35 +543,102 @@
         text-decoration: none;
       }
 
-      /* 실전 자산 리스트 */
+      /* ===== 비주얼 개선된 실전 자산 리스트 ===== */
       .asset-list {
         list-style: none;
         padding: 0;
-        margin: 1.5rem 0 0;
+        margin: 1.75rem 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
       }
 
       .asset-item {
-        padding: 1.5rem 1.75rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.15rem;
+        padding: 1.35rem 1.5rem;
         background: #ffffff;
-        border-radius: var(--border-radius-md);
-        margin-bottom: 1rem;
+        border-radius: 12px;
         border: 1px solid #e2e8f0;
-        border-left: 4px solid var(--theme-blue);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        box-shadow: 0 3px 10px rgba(27, 42, 74, 0.03);
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .asset-item:hover {
+        transform: translateY(-2px);
+        border-color: #b7cde3;
+        box-shadow: 0 8px 20px rgba(27, 42, 74, 0.06);
+      }
+
+      .asset-badge {
+        flex: 0 0 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: #eef4fa;
+        border: 1px solid #d4e3f2;
+        color: var(--theme-blue);
+        font-size: 13.5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+      }
+
+      .asset-content {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .asset-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.35rem;
       }
 
       .asset-title {
-        font-size: 16px;
-        font-weight: 600;
+        font-size: 16.5px;
+        font-weight: 700;
         color: var(--color-text-primary);
-        margin: 0 0 0.45rem;
+        margin: 0;
+      }
+
+      .asset-tag {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #4a6b8a;
+        background: #f4f7fa;
+        border: 1px solid #dce5ef;
+        padding: 2px 9px;
+        border-radius: 999px;
       }
 
       .asset-body {
-        font-size: 14.5px;
+        font-size: 14.3px;
         color: var(--color-text-secondary);
-        line-height: 1.7;
+        line-height: 1.68;
         margin: 0;
+      }
+
+      .asset-item.featured {
+        background: linear-gradient(135deg, #ffffff 0%, #f5f9fd 100%);
+        border-color: #c2d6ea;
+      }
+
+      .asset-item.featured .asset-badge {
+        background: var(--theme-blue);
+        border-color: var(--theme-blue);
+        color: #ffffff;
+      }
+
+      .asset-item.featured .asset-tag {
+        background: #e3effa;
+        border-color: #c5daf0;
+        color: #1b4d7e;
       }
 
       /* 도구 역할 분담 3단 카드 + SVG 아이콘 */
@@ -781,8 +806,7 @@
         .core-benefits,
         .cards-grid,
         .scope-compare-strip,
-        .demo-brief-grid,
-        .demo-reality-grid {
+        .demo-brief-grid {
           grid-template-columns: 1fr;
           gap: 16px;
         }
@@ -821,6 +845,15 @@
         }
         .demo-panel {
           padding: 1.25rem;
+        }
+        .asset-item {
+          padding: 1.15rem 1.2rem;
+          gap: 0.9rem;
+        }
+        .asset-badge {
+          flex: 0 0 36px;
+          height: 36px;
+          font-size: 12.5px;
         }
         .info-grid-2 {
           grid-template-columns: 1fr;
@@ -914,7 +947,7 @@
   </div>
 </section>
 
-<!-- 신규: 실전 설교 준비 범위 비교 + 시연 자료집 탭 쇼케이스 -->
+<!-- 실전 설교 준비 범위 비교 + 시연 자료집 탭 쇼케이스 -->
 <section id="demo-preview" class="demo-section thm-section">
   <div class="thm-section-inner wide">
     <p class="section-label">PRACTICAL SERMON WORKFLOW &amp; DEMO</p>
@@ -1124,61 +1157,76 @@
       </div>
     </div>
 
-    <div class="demo-reality-grid">
-      <div class="reality-box done">
-        <h4><i class="fa fa-check" style="color:#2b6cb0; margin-right:6px;"></i>무료 사이트만으로 확인된 것</h4>
-        <ul>
-          <li>본문 대조(개역개정) 및 NIV·ESV·KJV 번역 비교</li>
-          <li>원어 핵심 단어, 스트롱 번호, 문법적 의미 확인</li>
-          <li>상호참조 목록, 공공 도메인 성화·라이선스 확인</li>
-          <li>교부·학술 자료의 정확한 소재지(URL) 확보</li>
-        </ul>
-      </div>
-      <div class="reality-box limit">
-        <h4><i class="fa fa-exclamation-triangle" style="color:#c87d4b; margin-right:6px;"></i>한계와 사람이 직접 확인해야 할 것</h4>
-        <ul>
-          <li>보안 절차로 막힌 사이트(예: 소금성경)는 브라우저로 직접 열람</li>
-          <li>교부·학술 인용문은 원문을 열어 대조해야 환각을 막음</li>
-          <li>현대 주석(NICNT 등)의 깊이는 도서관(로고스 번들 등)으로 보완</li>
-        </ul>
-      </div>
-    </div>
-
     <div class="demo-download-row">
-      <a href="/doc/demo-mark4.pdf" class="demo-outline-btn" target="_blank" rel="noopener">
+      <a href="assets/doc/demo-mark4.pdf" class="demo-outline-btn" target="_blank" rel="noopener">
         <i class="fa fa-file-pdf-o" style="margin-right:6px;"></i>마가복음 4:26–32 시연 자료집 원본(PDF) 보기
       </a>
     </div>
   </div>
 </section>
 
+<!-- 비주얼 개선된 실전 자산 섹션 -->
 <section class="deliverables-section thm-section">
   <div class="thm-section-inner">
     <p class="section-label">HANDOUT &amp; DELIVERABLES</p>
     <h2 class="section-title">세미나가 끝날 때 쥐고 돌아가는 실전 자산</h2>
     <div class="section-body">
-      <p>현장 실습과 함께 바로 목회 연구에 적용할 수 있는 결과물과 기준표를 가져가게 됩니다.</p>
+      <p>현장 실습과 함께 바로 목회 연구에 적용할 수 있는 5가지 실전 결과물과 기준표를 가져가게 됩니다.</p>
 
       <ul class="asset-list">
-        <li class="asset-item">
-          <p class="asset-title">내 본문 자료집 틀과 초안</p>
-          <p class="asset-body">현장 실습으로 완성하는 자기 설교 본문의 연구 자료집</p>
+        <li class="asset-item featured">
+          <div class="asset-badge" aria-hidden="true">01</div>
+          <div class="asset-content">
+            <div class="asset-header-row">
+              <p class="asset-title">내 본문 자료집 틀과 초안</p>
+              <span class="asset-tag">현장 실습 완성물</span>
+            </div>
+            <p class="asset-body">현장 실습으로 완성하는 자기 설교 본문의 연구 자료집</p>
+          </div>
         </li>
+
         <li class="asset-item">
-          <p class="asset-title">무료 자료 지도</p>
-          <p class="asset-body">원어 도구부터 학술 자료, 지도·성화까지 소재지와 찾는 순서</p>
+          <div class="asset-badge" aria-hidden="true">02</div>
+          <div class="asset-content">
+            <div class="asset-header-row">
+              <p class="asset-title">무료 자료 지도</p>
+              <span class="asset-tag">원어 · 학술 · 성화/지도</span>
+            </div>
+            <p class="asset-body">원어 도구부터 학술 자료, 지도·성화까지 소재지와 찾는 순서</p>
+          </div>
         </li>
+
         <li class="asset-item">
-          <p class="asset-title">프롬프트팩</p>
-          <p class="asset-body">틀 잡기, 자료 찾기, 섹션별 작성, 검증까지 복사해 쓰는 질문틀 모음</p>
+          <div class="asset-badge" aria-hidden="true">03</div>
+          <div class="asset-content">
+            <div class="asset-header-row">
+              <p class="asset-title">프롬프트팩</p>
+              <span class="asset-tag">복사해 쓰는 질문틀</span>
+            </div>
+            <p class="asset-body">틀 잡기, 자료 찾기, 섹션별 작성, 검증까지 복사해 쓰는 질문틀 모음</p>
+          </div>
         </li>
+
         <li class="asset-item">
-          <p class="asset-title">검증 체크리스트</p>
-          <p class="asset-body">원어·인용·배경·예화를 확인하는 습관표</p>
+          <div class="asset-badge" aria-hidden="true">04</div>
+          <div class="asset-content">
+            <div class="asset-header-row">
+              <p class="asset-title">검증 체크리스트</p>
+              <span class="asset-tag">환각 방지 습관표</span>
+            </div>
+            <p class="asset-body">원어·인용·배경·예화를 확인하는 습관표</p>
+          </div>
         </li>
-        <li class="asset-item">
-          <p class="asset-title">시연 자료집</p>
-          <p class="asset-body">무료 사이트만으로 만든 마가복음 4:26–32 자료집 실물 (출처 역추적 가능)</p>
+
+        <li class="asset-item featured">
+          <div class="asset-badge" aria-hidden="true">05</div>
+          <div class="asset-content">
+            <div class="asset-header-row">
+              <p class="asset-title">시연 자료집</p>
+              <span class="asset-tag">막 4:26–32 실물 · 출처 역추적</span>
+            </div>
+            <p class="asset-body">무료 사이트만으로 만든 마가복음 4:26–32 자료집 실물 (출처 역추적 가능)</p>
+          </div>
         </li>
       </ul>
     </div>
