@@ -3,228 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Helper Ministry | 10년 성경 묵상 & AI 목회 세미나</title>
+  <title>The Helper Ministry | 10년 성경 묵상 &amp; 목회자 AI 세미나</title>
   <meta name="description" content="10년 매일 성경 묵상 시리즈와 목회자를 위한 AI 성경연구·설교 준비 세미나 안내" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
   <style>
-    :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --text: #1c1917;
-      --muted: #57534e;
-      --accent: #9a6b26;
-      --accent-soft: #f5efe4;
-      --border: #e7e2d8;
-      --max-w: 1040px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
+    .thm-wrap {
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* 공통 헤더 */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(250, 248, 245, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+    .thm-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--color-border-tertiary);
     }
 
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 68px;
-      gap: 16px;
-    }
-
-    .site-logo {
-      margin: 0;
-      font-size: 1.125rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .site-logo a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-    }
-
-    .custom-nav-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .custom-nav-list a {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--muted);
-      padding: 4px 0;
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .custom-nav-list a:hover,
-    .custom-nav-list a[aria-current="page"] {
-      color: var(--text);
-      border-bottom-color: var(--accent);
-    }
-
-    /* 메인 히어로 (페이지 유일 h1) */
-    .hero {
-      padding: 72px 0 56px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
-      line-height: 1.28;
-      letter-spacing: -0.03em;
-    }
-
-    .hero p {
-      margin: 0 0 28px;
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    /* 섹션 카드 그리드 */
-    .section {
-      padding: 60px 0;
-    }
-
-    .section-header {
-      margin-bottom: 28px;
-    }
-
-    .section-header h2 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .section-header p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .grid-2 {
+    .thm-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 24px;
+      margin-top: 28px;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
+    .thm-card {
+      background: #ffffff;
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 1.2rem;
+    .thm-desc {
+      margin-top: 10px;
+      color: var(--color-text-secondary);
     }
 
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
+    .thm-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--color-text-secondary);
     }
 
-    .card-link {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 0.95rem;
+    .thm-list li {
+      margin-bottom: 6px;
     }
 
-    /* 하단 시리즈 요약 */
-    .series-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .thm-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .thm-btn-primary {
+      display: inline-block;
+      padding: 12px 22px;
+      background: var(--theme-blue);
+      color: #ffffff;
+      border-radius: var(--border-radius-md);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .thm-btn-primary:hover {
+      background: var(--theme-blue-hover);
+    }
+
+    .thm-btn-secondary {
+      display: inline-block;
+      padding: 12px 22px;
+      background: #ffffff;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-md);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .thm-link {
+      color: var(--theme-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .thm-banner {
+      background: #f8fafc;
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
       padding: 28px;
       display: flex;
       flex-wrap: wrap;
@@ -233,147 +102,134 @@
       gap: 20px;
     }
 
-    .series-banner h2 {
-      margin: 0 0 6px;
-      font-size: 1.25rem;
-    }
-
-    .series-banner p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* 공통 푸터 */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    @media (max-width: 760px) {
-      .grid-2 {
+    @media (max-width: 768px) {
+      .thm-grid-2 {
         grid-template-columns: 1fr;
       }
 
-      .header-inner {
-        padding: 10px 0;
-      }
-
-      .custom-nav-list {
-        gap: 14px;
+      .thm-section {
+        padding: 48px 0;
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="site-logo">
+  <header id="unified-header">
+    <div class="header-flex-wrapper">
+      <div class="custom-logo">
         <a href="/index.html">The Helper Ministry</a>
       </div>
-      <nav aria-label="주요 메뉴">
-        <ul class="custom-nav-list">
-          <li><a href="/index.html" aria-current="page">Home</a></li>
-          <li><a href="/about.html">About</a></li>
-          <li><a href="/devotional.html">10-Year Bible</a></li>
-          <li><a href="/seminar.html">AI Seminar</a></li>
-        </ul>
+      <nav class="custom-nav-frame" aria-label="주요 메뉴">
+        <ul class="custom-nav-list"></ul>
       </nav>
+      <button
+        type="button"
+        id="custom-menu-trigger"
+        class="custom-hamburger-btn"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="custom-menu-box"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
+    <div id="custom-menu-box" class="custom-menu-box"></div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <span class="hero-badge">10년 성경 묵상 &amp; 목회자 AI 세미나</span>
-        <h1>말씀의 흐름을 세우는 10년 묵상과<br />현장을 돕는 AI 성경연구</h1>
-        <p>
-          장기 성경 묵상 시리즈와 실제 목회·설교 준비를 돕는 AI 활용 세미나를 안내합니다.
-          복잡한 도구 나열보다 본문 이해와 꾸준한 적용에 집중합니다.
+    <section id="promo" class="promo" style="padding-bottom: 64px;">
+      <div class="thm-wrap">
+        <p class="hero-eyebrow">THE HELPER MINISTRY</p>
+        <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 2.75rem); margin-top: 10px;">
+          말씀의 흐름을 세우는 10년 묵상과<br />목회 현장을 돕는 AI 성경연구
+        </h1>
+        <p class="thm-desc" style="max-width: 780px; font-size: 1.05rem;">
+          The Helper Ministry는 성경 본문의 문맥과 구속사적 흐름을 따라가는 10년 매일 성경 묵상 시리즈와,
+          실제 성경연구·설교 준비 과정을 실용적으로 돕는 목회자 AI 세미나를 함께 안내하는 공간입니다.
+          기존 9년 계획에서 분량을 보완해 10년 전체 계획표 기준으로 운영하며, 도구 사용 자체보다 말씀 이해와 지속 가능한 사역 루틴에 초점을 맞춥니다.
         </p>
-        <div class="btn-group">
-          <a href="/devotional.html" class="btn btn-primary">10년 묵상 보기</a>
-          <a href="/seminar.html" class="btn btn-secondary">AI 세미나 안내</a>
+        <div class="thm-btn-row">
+          <a href="/devotional.html" class="thm-btn-primary">10년 매일 성경 묵상 보기</a>
+          <a href="/seminar.html" class="thm-btn-secondary">목회자 AI 세미나 보기</a>
+          <a href="/about.html" class="thm-btn-secondary">사역 소개</a>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>주요 사역 및 안내</h2>
-          <p>필요하신 영역을 선택해 자세히 확인하실 수 있습니다.</p>
-        </div>
+    <section class="thm-section">
+      <div class="thm-wrap">
+        <p class="section-label">CORE MINISTRIES</p>
+        <h2 class="section-title" style="font-size: 1.75rem; margin-top: 8px;">주요 사역 및 안내</h2>
+        <p class="thm-desc">
+          장기 성경 묵상 커리큘럼과 목회자 대상 AI 활용 세미나의 핵심 구성과 세부 페이지를 확인하실 수 있습니다.
+        </p>
 
-        <div class="grid-2">
-          <article class="card">
+        <div class="thm-grid-2">
+          <article class="thm-card">
             <div>
-              <h3>10년 매일 성경 묵상 시리즈</h3>
-              <p>
-                9년에서 10년 계획으로 확장된 매일 성경 묵상 커리큘럼입니다.
-                7단계 묵상 구조와 권별·블록별 정리로 말씀의 큰 줄기를 함께 따라갑니다.
+              <p class="section-label">10-YEAR BIBLE MEDITATION</p>
+              <h3 class="card-title" style="font-size: 1.25rem; margin-top: 6px;">10년 매일 성경 묵상 시리즈</h3>
+              <p class="thm-desc">
+                9년에서 10년 계획으로 확장된 매일 성경 묵상 커리큘럼으로, 단편적인 구절 적용을 넘어 성경 전체의 큰 줄기를 따라가도록 구성했습니다.
               </p>
+              <ul class="thm-list">
+                <li>매일 7단계 묵상 구조로 본문 관찰·배경·핵심 메시지·교리·적용·기도 연결</li>
+                <li>10년 전체 계획표 기준 권별 커리큘럼 배치</li>
+                <li>블록 복습과 한 권 마무리 정리로 전체 흐름 점검</li>
+              </ul>
             </div>
-            <a href="/devotional.html" class="card-link">묵상 페이지로 이동 →</a>
+            <div>
+              <a href="/devotional.html" class="thm-link">10년 묵상 상세 페이지로 이동 →</a>
+            </div>
           </article>
 
-          <article class="card">
+          <article class="thm-card">
             <div>
-              <h3>목회자를 위한 AI 성경연구 세미나</h3>
-              <p>
-                본문 배경 파악, 연구 자료 정리, 설교 준비 워크플로를 실제 사례와 템플릿으로
-                다루는 세미나 안내입니다.
+              <p class="section-label">AI SEMINAR FOR PASTORS</p>
+              <h3 class="card-title" style="font-size: 1.25rem; margin-top: 6px;">목회자를 위한 AI 성경연구·설교 준비 세미나</h3>
+              <p class="thm-desc">
+                본문 연구와 설교 준비 현장에서 활용할 수 있는 AI 활용 원리, 도구 조합, 3시간 세션과 트랙 운영, 실무 자산을 안내합니다.
               </p>
+              <ul class="thm-list">
+                <li>무료 자료 기반 연구 출발, AI 출력 확인과 문맥 정렬, 재사용 가능한 템플릿 구축</li>
+                <li>대화형 AI · NotebookLM · 선택형 Muse 조합 및 Track A / Track B 운영</li>
+                <li>3시간 세션, 핸드아웃·템플릿 수령, 데모 책자 결과물 예시 확인</li>
+              </ul>
             </div>
-            <a href="/seminar.html" class="card-link">세미나 페이지로 이동 →</a>
+            <div>
+              <a href="/seminar.html" class="thm-link">AI 세미나 상세 페이지로 이동 →</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0;">
-      <div class="container">
-        <div class="series-banner">
-          <div>
-            <h2>10년 전체 계획표 기준 시리즈 운영</h2>
-            <p>10년 전체 계획표에 맞춰 장기 묵상 시리즈와 세미나 자료를 순차적으로 업데이트합니다.</p>
+    <section class="thm-section">
+      <div class="thm-wrap">
+        <div class="thm-banner">
+          <div style="max-width: 760px;">
+            <p class="section-label">10-YEAR PLAN &amp; SERIES</p>
+            <h2 class="section-title" style="font-size: 1.4rem; margin-top: 6px;">10년 전체 계획표 기준 시리즈 운영</h2>
+            <p class="thm-desc">
+              확장된 10년 전체 계획표에 맞춰 묵상 시리즈의 권별 구성과 자료를 순차적으로 정리하고 있으며,
+              샘플 PDF와 세부 커리큘럼은 10년 묵상 페이지에서 확인하실 수 있습니다.
+            </p>
           </div>
-          <a href="/about.html" class="btn btn-secondary">소개 보기</a>
+          <div class="thm-btn-row" style="margin-top: 0;">
+            <a href="/devotional.html" class="thm-btn-primary">묵상 커리큘럼 확인</a>
+            <a href="/about.html" class="thm-btn-secondary">소개 보기</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p style="margin: 0;">© The Helper Ministry. All rights reserved.</p>
-    </div>
+  <footer class="footer-clean">
+    <p>© The Helper Ministry. All rights reserved.</p>
   </footer>
 
-  <script>
-    (function () {
-      const navList = document.querySelector(".custom-nav-list");
-      if (!navList) return;
-
-      const items = [
-        { label: "Home", href: "/index.html" },
-        { label: "About", href: "/about.html" },
-        { label: "10-Year Bible", href: "/devotional.html" },
-        { label: "AI Seminar", href: "/seminar.html" }
-      ];
-
-      const currentPath = window.location.pathname;
-      navList.innerHTML = items
-        .map((item) => {
-          const isCurrent =
-            currentPath === item.href ||
-            (item.href === "/index.html" && (currentPath === "/" || currentPath === ""));
-          return `<li><a href="${item.href}"${isCurrent ? ' aria-current="page"' : ""}>${item.label}</a></li>`;
-        })
-        .join("");
-    })();
-  </script>
+  <script src="/main.js"></script>
 </body>
 </html>
