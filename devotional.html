@@ -1,1880 +1,407 @@
 <!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow" />
-  <meta name="description" content="단편적인 은혜나 빠른 통독을 넘어, 창세기부터 요한계시록까지 하나님의 말씀 전체를 본문의 흐름 그대로 묵상하는 한국교회 성도와 제자훈련 공동체를 위한 10년 완독 매일묵상 프로그램입니다." />
-  <title>10년 성경 전권 매일묵상 시리즈 — The Helper Ministry</title>
-  <link rel="shortcut icon" href="/favicon.ico" />
-
-  <!-- Web Fonts matching thehelperministry.kr -->
+  <title>10년 매일 성경 묵상 | The Helper Ministry</title>
+  <meta name="description" content="9년에서 10년으로 확장된 매일 성경 묵상 시리즈. 7단계 묵상 구조와 권별·블록별 정리로 성경의 큰 흐름을 따라갑니다." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Official Site Stylesheet -->
-  <link rel="stylesheet" href="/assets/css/style.css" />
-
-  <!-- Tailwind CSS CDN for responsive grids & utilities -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Pretendard Variable', 'Pretendard', 'Lato', 'Apple SD Gothic Neo', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
-            kicker: ['Montserrat', 'Pretendard', 'sans-serif']
-          },
-          colors: {
-            thm: {
-              ink: '#1b2a4a',
-              inkHover: '#13203a',
-              body: '#475569',
-              muted: '#64748b',
-              accent: '#6690b9',
-              accentHover: '#537ca5',
-              accentDark: '#4a6e91',
-              accentTint: '#eef4f9',
-              sand: '#dd9d71',
-              sandText: '#9a5b32',
-              sandTint: '#fdf3ec',
-              bgSub: '#f4f7fa',
-              bgSlate: '#fafbfc',
-              bgWarm: '#f7f6f3',
-              border: '#e2e8f0',
-              borderWarm: '#e4e2dd',
-              footer: '#111111'
-            }
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Page-specific Component Styles (Header & Footer are handled by /assets/css/style.css) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --thm-serif: 'Noto Serif KR', Georgia, serif;
-      --thm-sans: 'Pretendard Variable', 'Pretendard', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
-      --thm-ink: #1b2a4a;
-      --thm-body: #475569;
-      --thm-accent: #6690b9;
-      --thm-accent-hover: #537ca5;
-      --thm-accent-dark: #4a6e91;
-      --thm-sand: #dd9d71;
-      --thm-border: #e2e8f0;
-      --thm-radius-md: 10px;
-      --thm-radius-lg: 14px;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #9a6b26;
+      --accent-soft: #f5efe4;
+      --border: #e7e2d8;
+      --max-w: 1040px;
     }
 
-    /* Subnav Bar matching about.html */
-    .subnav-bar {
-      background-color: #f4f7fa;
-      border-top: 0.5px solid #e1e8f0;
-      border-bottom: 0.5px solid #e1e8f0;
-      padding: 1.05rem 1.5rem;
+    * {
+      box-sizing: border-box;
     }
 
-    .subnav-list {
-      max-width: 1020px;
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0;
+      padding: 0 20px;
+    }
+
+    /* 공통 헤더 (h1 제거) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .site-logo {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .site-logo a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .custom-nav-list {
       list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 24px;
+      align-items: center;
+      gap: 20px;
     }
 
-    .subnav-list a {
-      font-size: 13.5px;
+    .custom-nav-list a {
+      font-size: 0.95rem;
       font-weight: 500;
-      color: #4a5b6d;
-      text-decoration: none;
-      padding: 4px 2px;
-      transition: color 0.15s ease;
-    }
-
-    .subnav-list a:hover,
-    .subnav-list a:focus {
-      color: #6690b9;
-      text-decoration: none;
-    }
-
-    /* Section Typography & Surface System matching about.html / index.html */
-    .thm-section-label {
-      font-family: 'Montserrat', 'Pretendard', sans-serif;
-      font-size: 12.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #6690b9;
-      font-weight: 700;
-      margin: 0 0 0.9rem;
-    }
-
-    .thm-section-title {
-      font-family: var(--thm-serif);
-      font-size: 30px;
-      font-weight: 500;
-      line-height: 1.38;
-      color: var(--thm-ink);
-      margin: 0 0 1.25rem;
-      word-break: keep-all;
-    }
-
-    .bg-white-section {
-      background-color: #ffffff;
-    }
-
-    .bg-slate-section {
-      background-color: #fafbfc;
-      border-top: 0.5px solid #e6ecf2;
-      border-bottom: 0.5px solid #e6ecf2;
-    }
-
-    .bg-warm-section {
-      background-color: #f7f6f3;
-      border-top: 0.5px solid #e6e3dc;
-      border-bottom: 0.5px solid #e6e3dc;
-    }
-
-    /* Official .kaiec-bar Link Component matching about.html & index.html */
-    .kaiec-bar {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      text-align: left;
-      padding: 15px 18px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .kaiec-bar:hover,
-    .kaiec-bar:focus {
-      border-color: #6690b9;
-      box-shadow: 0 6px 16px rgba(102, 144, 185, 0.09);
-      text-decoration: none;
-      color: inherit;
-      outline: none;
-    }
-
-    .kaiec-mark {
-      flex: 0 0 44px;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #1b2a4a;
-      color: #ffffff;
-      border-radius: 9px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1;
-    }
-
-    .kaiec-mark.mark-award {
-      background: #4a6e91;
-      font-size: 10.5px;
-    }
-
-    .kaiec-mark.mark-accent {
-      background: #6690b9;
-      font-size: 9px;
-    }
-
-    .kaiec-text {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .kaiec-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--thm-ink);
-      line-height: 1.45;
-      word-break: keep-all;
-    }
-
-    .kaiec-meta {
-      font-size: 12.5px;
-      color: var(--thm-body);
-      line-height: 1.5;
-      word-break: keep-all;
-    }
-
-    .kaiec-link {
-      flex: 0 0 auto;
-      font-size: 13px;
-      font-weight: 600;
-      color: #6690b9;
-      white-space: nowrap;
-    }
-
-    /* Official Soft Outline & Primary Buttons */
-    .btn-outline-soft {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      background: #ffffff;
-      color: #4a6e91;
-      border: 1px solid #c5d6e6;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-outline-soft:hover,
-    .btn-outline-soft:focus {
-      border-color: #6690b9;
-      background: #f4f7fa;
-      color: #1b2a4a;
-      text-decoration: none;
-    }
-
-    .btn-primary-thm {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      background: #1b2a4a;
-      color: #ffffff;
-      border: 1px solid #1b2a4a;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(27, 42, 74, 0.14);
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-primary-thm:hover,
-    .btn-primary-thm:focus {
-      background: #273c68;
-      border-color: #273c68;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    /* Official Contact Section matching about.html & index.html */
-    .contact-section {
-      background-color: #eef4f9;
-      padding: 5.5rem 1.5rem;
-      text-align: center;
-      border-top: 0.5px solid #d0dee9;
-    }
-
-    .contact-section .contact-title {
-      font-family: var(--thm-serif);
-      font-size: 32px;
-      font-weight: 500;
-      line-height: 1.4;
-      margin: 0 0 1.25rem;
-      color: var(--thm-ink);
-    }
-
-    .contact-section address {
-      font-size: 16px;
-      color: var(--thm-body);
-      line-height: 1.85;
-      max-width: 640px;
-      margin: 0 auto;
-      font-style: normal;
-      word-break: keep-all;
-    }
-
-    .contact-section address a {
-      color: #4a6e91;
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(102, 144, 185, 0.45);
-      padding-bottom: 2px;
+      color: var(--muted);
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .contact-section address a:hover {
-      color: #1b2a4a;
-      border-color: #1b2a4a;
+    .custom-nav-list a:hover,
+    .custom-nav-list a[aria-current="page"] {
+      color: var(--text);
+      border-bottom-color: var(--accent);
     }
 
-    /* Card elevation */
-    .thm-card-surface {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(102, 144, 185, 0.06);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    /* 묵상 히어로 (본문 대표 제목 = 페이지 유일 h1) */
+    .hero {
+      padding: 68px 0 52px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .thm-card-surface:hover {
-      border-color: #b8cfe4;
-      box-shadow: 0 8px 22px rgba(27, 42, 74, 0.08);
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
 
-    @media (max-width: 768px) {
-      .thm-section-title {
-        font-size: 23px;
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0 0 26px;
+      max-width: 740px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* 공통 섹션 */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 26px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* 7단계 묵상 구조 그리드 */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* 커리큘럼 요약 카드 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* 공통 푸터 */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 780px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
       }
 
-      .kaiec-bar {
-        flex-wrap: wrap;
-        padding: 14px;
+      .header-inner {
+        padding: 10px 0;
       }
 
-      .kaiec-link {
-        width: 100%;
-        padding-left: 58px;
-        margin-top: 2px;
-      }
-
-      .contact-section {
-        padding: 4rem 1.25rem;
+      .custom-nav-list {
+        gap: 14px;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- ===================================================================== -->
-  <!-- 0. UNIFIED HEADER (Managed with /assets/css/style.css & /assets/js/main.js) -->
-  <!-- ===================================================================== -->
-  <header id="unified-header">
-    <div class="header-flex-wrapper">
-      <h1 class="custom-logo">
-        <a href="/index.html">
-          <span class="logo-title">The Helper Ministry</span>
-        </a>
-      </h1>
-      <nav class="custom-nav-frame" aria-label="주 메뉴">
-        <button type="button" class="custom-hamburger-btn" id="custom-menu-trigger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="custom-menu-box">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <div class="custom-menu-box" id="custom-menu-box">
-          <ul class="custom-nav-list">
-            <li class="nav-item"><a href="/index.html#promo">Home</a></li>
-            <li class="nav-item"><a href="/about.html">About</a></li>
-            <li class="nav-item active"><a href="/devotional.html">10-Year Bible</a></li>
-            <li class="nav-item"><a href="/seminar.html">AI Seminar</a></li>
-          </ul>
-        </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-logo">
+        <a href="/index.html">The Helper Ministry</a>
+      </div>
+      <nav aria-label="주요 메뉴">
+        <ul class="custom-nav-list">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/devotional.html" aria-current="page">10-Year Bible</a></li>
+          <li><a href="/seminar.html">AI Seminar</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
   <main>
-
-    <!-- =================================================================== -->
-    <!-- 1. HERO SECTION (Clean White #ffffff matching index.html/about.html)-->
-    <!-- =================================================================== -->
-    <section id="hero" class="offset-header bg-white border-b border-[#e8eef5] pb-14 sm:pb-16 lg:pb-20">
-      <div class="max-w-[1040px] mx-auto px-5 sm:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-          <!-- Left Column: Editorial Headline, Copy & CTAs -->
-          <div class="lg:col-span-7 space-y-5">
-            <p class="thm-section-label !mb-2">10-YEAR BIBLE DEVOTIONAL SERIES</p>
-
-            <h2 class="font-serif text-[28px] sm:text-[36px] lg:text-[40px] font-medium text-thm-ink leading-[1.35] tracking-tight break-keep">
-              10년, 성경 66권 전권을<br class="hidden sm:inline" />
-              문맥과 구속사의 깊이로 걷다
-            </h2>
-
-            <p class="text-[15.5px] sm:text-[17px] text-thm-body leading-[1.85] break-keep max-w-[560px]">
-              단편적인 은혜나 빠른 통독을 넘어, 창세기부터 요한계시록까지 하나님의 말씀 전체(총 2,675편)를 본문의 흐름 그대로 묵상하는 한국교회 성도와 제자훈련 공동체를 위한 10년 완독 매일묵상 프로그램입니다.
-            </p>
-
-            <!-- Hero Action Buttons -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-              <a href="assets/docs/devotion-sample.pdf" target="_blank" rel="noopener" class="btn-primary-thm">
-                <span>창세기·마가복음 묵상 샘플 보기</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href="#curriculum" class="btn-outline-soft">
-                <span>10년 커리큘럼 살펴보기</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Column: Editorial SVG Illustration framed like index.html .hero-visual -->
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl border border-[#dce5ef] bg-gradient-to-br from-[#f8fafc] to-[#eef4f9] p-5 sm:p-6 shadow-[0_8px_24px_rgba(27,42,74,0.06)]">
-              <svg viewBox="0 0 420 330" class="w-full h-auto block" role="img" aria-label="성경 66권 구약 39권과 신약 27권이 구속사적 언약의 흐름으로 연결되는 10년 묵상 다이어그램">
-                <!-- Soft Background Geometry -->
-                <circle cx="210" cy="164" r="118" fill="#ffffff" fill-opacity="0.72" stroke="#dce5ef" stroke-width="1.2" />
-                <circle cx="210" cy="164" r="96" fill="none" stroke="#6690b9" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 5" />
-
-                <!-- 10-Year Covenant / Redemptive Arc -->
-                <path d="M 94 186 A 118 118 0 1 1 326 186" fill="none" stroke="#6690b9" stroke-width="2.2" stroke-linecap="round" />
-                <path d="M 118 228 Q 210 264 302 228" fill="none" stroke="#1b2a4a" stroke-opacity="0.2" stroke-width="1.4" stroke-dasharray="3 4" />
-
-                <!-- 10 Year Nodes along the Arc -->
-                <g>
-                  <circle cx="94" cy="186" r="4.2" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.8" />
-                  <circle cx="96" cy="134" r="4.2" fill="#ffffff" stroke="#6690b9" stroke-width="1.8" />
-                  <circle cx="118" cy="90" r="4.2" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.8" />
-                  <circle cx="154" cy="60" r="4.2" fill="#ffffff" stroke="#6690b9" stroke-width="1.8" />
-                  <circle cx="192" cy="47" r="4.8" fill="#dd9d71" stroke="#1b2a4a" stroke-width="1.6" />
-                  <circle cx="228" cy="47" r="4.8" fill="#dd9d71" stroke="#1b2a4a" stroke-width="1.6" />
-                  <circle cx="266" cy="60" r="4.2" fill="#ffffff" stroke="#6690b9" stroke-width="1.8" />
-                  <circle cx="302" cy="90" r="4.2" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.8" />
-                  <circle cx="324" cy="134" r="4.2" fill="#ffffff" stroke="#6690b9" stroke-width="1.8" />
-                  <circle cx="326" cy="186" r="4.2" fill="#dd9d71" stroke="#1b2a4a" stroke-width="1.8" />
-                </g>
-
-                <!-- Redemptive-Historical Bridge Lines Connecting OT & NT -->
-                <path d="M 118 148 Q 210 116 302 148" fill="none" stroke="#dd9d71" stroke-width="1.5" stroke-dasharray="4 3" />
-
-                <!-- Open Bible Line Art in Center -->
-                <g transform="translate(210, 168)" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M 0 -46 L 0 -30 M -6 -40 L 6 -40" stroke="#dd9d71" stroke-width="1.8" />
-                  <path d="M 0 -16 C -15 -24 -36 -25 -54 -20 L -54 28 C -36 23 -15 24 0 32 C 15 24 36 23 54 28 L 54 -20 C 36 -25 15 -24 0 -16 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.9" />
-                  <line x1="0" y1="-16" x2="0" y2="32" stroke="#1b2a4a" stroke-width="1.8" />
-                  <path d="M 14 -21 L 14 -3 L 20 -7 L 26 -3 L 26 -22" fill="#eef4f9" stroke="#6690b9" stroke-width="1.6" />
-                  <line x1="-43" y1="-8" x2="-11" y2="-5" stroke="#6690b9" stroke-width="1.7" />
-                  <line x1="-43" y1="3" x2="-11" y2="6" stroke="#1b2a4a" stroke-opacity="0.35" stroke-width="1.6" />
-                  <line x1="-43" y1="14" x2="-18" y2="16" stroke="#1b2a4a" stroke-opacity="0.35" stroke-width="1.6" />
-                  <line x1="11" y1="6" x2="43" y2="3" stroke="#dd9d71" stroke-width="1.7" />
-                  <line x1="11" y1="16" x2="39" y2="14" stroke="#1b2a4a" stroke-opacity="0.35" stroke-width="1.6" />
-                </g>
-
-                <!-- OT & NT Pill Labels -->
-                <g font-family="Pretendard, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">
-                  <rect x="20" y="134" width="84" height="28" rx="14" fill="#ffffff" stroke="#6690b9" stroke-width="1.2" />
-                  <text x="62" y="152" fill="#1b2a4a">구약 39권</text>
-
-                  <rect x="316" y="134" width="84" height="28" rx="14" fill="#fdf3ec" stroke="#dd9d71" stroke-width="1.2" />
-                  <text x="358" y="152" fill="#9a5b32">신약 27권</text>
-                </g>
-
-                <!-- Top Label -->
-                <g font-family="Montserrat, Pretendard, sans-serif" text-anchor="middle">
-                  <rect x="145" y="12" width="130" height="24" rx="12" fill="#1b2a4a" />
-                  <text x="210" y="28" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#ffffff">10-YEAR CYCLE</text>
-                </g>
-
-                <!-- Bottom Pairing Strip -->
-                <g font-family="Pretendard, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">
-                  <rect x="36" y="274" width="110" height="26" rx="8" fill="#ffffff" stroke="#dce5ef" stroke-width="1" />
-                  <text x="91" y="291" fill="#475569">레위기 → 히브리서</text>
-
-                  <rect x="155" y="274" width="110" height="26" rx="8" fill="#ffffff" stroke="#dce5ef" stroke-width="1" />
-                  <text x="210" y="291" fill="#475569">사사기 → 룻기</text>
-
-                  <rect x="274" y="274" width="110" height="26" rx="8" fill="#ffffff" stroke="#dce5ef" stroke-width="1" />
-                  <text x="329" y="291" fill="#475569">사도행전 → 목회서신</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom of Hero: 4 Crisp Summary Metric Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mt-10 sm:mt-12">
-          <div class="rounded-[14px] bg-white border border-thm-border p-4 sm:p-5 shadow-[0_4px_12px_rgba(102,144,185,0.06)] flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-thm-bgSub border border-[#e1e8f0] flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 6.5c-2.2-1.6-5.2-1.8-8-1v11.5c2.8-.8 5.8-.6 8 1 2.2-1.6 5.2-1.8 8-1V5.5c-2.8-.8-5.8-.6-8 1z" />
-                <path d="M12 6.5V18" stroke="#6690b9" />
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs font-medium text-thm-muted">전체 범위</p>
-              <p class="text-[15px] sm:text-base font-bold text-thm-ink mt-0.5 break-keep">성경 66권 · 2,675편</p>
-              <p class="text-xs text-thm-body mt-0.5 break-keep">구약 39권 · 신약 27권 (1,189장)</p>
-            </div>
-          </div>
-
-          <div class="rounded-[14px] bg-white border border-thm-border p-4 sm:p-5 shadow-[0_4px_12px_rgba(102,144,185,0.06)] flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-thm-bgSub border border-[#e1e8f0] flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                <path d="M8 3.2v3.3M16 3.2v3.3M3.5 9.8h17" stroke="#6690b9" />
-                <circle cx="12" cy="14.8" r="1.5" fill="#dd9d71" stroke="none" />
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs font-medium text-thm-muted">묵상 기간</p>
-              <p class="text-[15px] sm:text-base font-bold text-thm-ink mt-0.5 break-keep">10년 완독 사이클</p>
-              <p class="text-xs text-thm-body mt-0.5 break-keep">연속 읽기 약 8년 7개월 (445.8주)</p>
-            </div>
-          </div>
-
-          <div class="rounded-[14px] bg-white border border-thm-border p-4 sm:p-5 shadow-[0_4px_12px_rgba(102,144,185,0.06)] flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-thm-bgSub border border-[#e1e8f0] flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 11a8 8 0 1 0-2.3 5.6" />
-                <path d="M20 4v7h-7" stroke="#6690b9" />
-                <circle cx="12" cy="12" r="2" fill="#eef4f9" stroke="#6690b9" />
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs font-medium text-thm-muted">묵상 리듬</p>
-              <p class="text-[15px] sm:text-base font-bold text-thm-ink mt-0.5 break-keep">주 6일 (월~토)</p>
-              <p class="text-xs text-thm-body mt-0.5 break-keep">연평균 267.5편 · 44.6주</p>
-            </div>
-          </div>
-
-          <div class="rounded-[14px] bg-white border border-thm-border p-4 sm:p-5 shadow-[0_4px_12px_rgba(102,144,185,0.06)] flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-thm-bgSub border border-[#e1e8f0] flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="8.5" r="3" />
-                <path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5" />
-                <circle cx="16.5" cy="9.5" r="2.2" stroke="#6690b9" />
-                <path d="M16 14.8c2 .3 3.7 1.6 4.4 4.2" stroke="#6690b9" />
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs font-medium text-thm-muted">권장 활용</p>
-              <p class="text-[15px] sm:text-base font-bold text-thm-ink mt-0.5 break-keep">하루 25~30분</p>
-              <p class="text-xs text-thm-body mt-0.5 break-keep">개인 묵상 · 소그룹 연동</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 2. SUB-NAVIGATION BAR                                               -->
-    <!-- =================================================================== -->
-    <nav class="subnav-bar" aria-label="10년 매일묵상 상세 목차">
-      <ul class="subnav-list">
-        <li><a href="#vision">비전과 신학</a></li>
-        <li><a href="#pairing">구속사적 짝 배치</a></li>
-        <li><a href="#structure">매일 묵상 7단계</a></li>
-        <li><a href="#application">교회 활용 가이드</a></li>
-        <li><a href="#curriculum">10년 전권 커리큘럼</a></li>
-        <li><a href="#process">저작 과정 및 집필자</a></li>
-      </ul>
-    </nav>
-
-    <!-- =================================================================== -->
-    <!-- 3. SECTION 1: 비전과 신학적 토대 (#ffffff)                           -->
-    <!-- =================================================================== -->
-    <section id="vision" class="bg-white-section py-16 sm:py-22 scroll-mt-20">
-      <div class="max-w-[960px] mx-auto px-5 sm:px-8">
-        <p class="thm-section-label">Vision &amp; Theological Foundation</p>
-        <h2 class="thm-section-title">분량보다 깊이를, 단편보다 문맥 전체를</h2>
-
-        <div class="space-y-4 text-[15.5px] sm:text-[16px] text-thm-body leading-[1.9] break-keep">
-          <p>
-            빠르게 소비되고 잊히는 신앙의 시대 속에서, 성경의 한 구절을 앞뒤 문맥에서 떼어내어 자의적으로 적용하는 일은 흔합니다. 이 시리즈는 <strong class="font-semibold text-thm-ink">분량보다 깊이</strong>를 우선합니다. 매일 성경의 자연스러운 문학적·신학적 단락(페리코페) 하나를 인위적으로 자르지 않고 온전히 마주함으로써, 주 6일의 꾸준한 리듬으로 10년 전체에 걸쳐 말씀이 스스로 말하는 바를 깊이 경청하도록 설계했습니다.
-          </p>
-          <p>
-            이 프로젝트는 미국 남침례교(SBC) 배경의 개혁주의 침례교회 목회자(D.Min., M.Miss., M.Div.)가 한국교회의 개혁과 건강한 제자훈련이라는 목회적 소명을 담아 집필한 성경 전권 묵상 커리큘럼입니다.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-9">
-          <div class="thm-card-surface p-6">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-kicker text-xs font-bold tracking-wider text-thm-accent">01</span>
-              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" stroke="#1b2a4a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 11c-3.8-2.6-8.8-3-13.5-1.6v19.2c4.7-1.4 9.7-1 13.5 1.6 3.8-2.6 8.8-3 13.5-1.6V9.4C28.8 8 23.8 8.4 20 11z" fill="#f4f7fa" />
-                <path d="M20 11v19.2" />
-                <path d="M20 5.5v3.2M17.2 7.1h5.6" stroke="#dd9d71" />
-              </svg>
-            </div>
-            <h3 class="text-[16px] font-bold text-thm-ink mb-2.5 leading-snug break-keep">성경의 영감과 무오성</h3>
-            <p class="text-[14px] text-thm-body leading-[1.78] break-keep">
-              시카고 성경 무오 선언(Chicago Statement)을 기준으로 하나님의 말씀의 완전한 권위와 무오성을 고백합니다.
-            </p>
-          </div>
-
-          <div class="thm-card-surface p-6">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-kicker text-xs font-bold tracking-wider text-thm-accent">02</span>
-              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" stroke="#1b2a4a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6L32 11.5v8.8c0 6.8-5 11.6-12 13.7-7-2.1-12-6.9-12-13.7v-8.8L20 6z" fill="#eef4f9" />
-                <path d="M15.5 20.5l3 3 6.5-6.8" stroke="#6690b9" stroke-width="2" />
-              </svg>
-            </div>
-            <h3 class="text-[16px] font-bold text-thm-ink mb-2.5 leading-snug break-keep">개혁주의 언약신학과 침례교 신앙</h3>
-            <p class="text-[14px] text-thm-body leading-[1.78] break-keep">
-              개혁주의 언약신학 및 침례교 신앙고백(BF&amp;M 2000, 1689 LBCF)의 균형 잡힌 틀 안에서 본문을 관찰하고 논증합니다.
-            </p>
-          </div>
-
-          <div class="thm-card-surface p-6">
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-kicker text-xs font-bold tracking-wider text-thm-accent">03</span>
-              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" stroke="#1b2a4a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="18" cy="18" r="9.5" fill="#f4f7fa" />
-                <path d="M25 25l7 7" stroke="#6690b9" stroke-width="2.2" />
-                <path d="M14 16h8M14 20h5.5" stroke="#6690b9" />
-              </svg>
-            </div>
-            <h3 class="text-[16px] font-bold text-thm-ink mb-2.5 leading-snug break-keep">본문 자체에서 출발하는 주해</h3>
-            <p class="text-[14px] text-thm-body leading-[1.78] break-keep">
-              학자나 주석의 견해를 단순 나열하지 않고, 성경 본문의 문학적 구조와 문맥 관찰을 근거로 신학적 의미를 도출합니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="mt-7 rounded-[14px] bg-thm-bgSub border border-[#dbe6f0] border-l-[3px] border-l-thm-accent px-5 py-4 sm:px-6 sm:py-5">
-          <h4 class="text-[14.5px] font-bold text-thm-ink mb-1.5">해석의 균형과 표기 원칙</h4>
-          <p class="text-[14px] text-thm-body leading-[1.8] break-keep">
-            신학적 입장 차이가 존재하는 본문에서는 개혁주의·남침례교(SBC) 입장을 분명히 제시하되 건전한 타 견해도 간략히 함께 안내합니다. 본문 범위와 성경 인용은 <strong class="font-semibold text-thm-ink">개역개정</strong>을 기준으로 하며, 성경 원어의 의미를 살려 <strong class="font-semibold text-thm-ink">'침례'</strong> 용어를 일관되게 사용합니다.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 4. SECTION 2: 구속사적 짝 배치 (#fafbfc)                             -->
-    <!-- =================================================================== -->
-    <section id="pairing" class="bg-slate-section py-16 sm:py-22 scroll-mt-20">
-      <div class="max-w-[960px] mx-auto px-5 sm:px-8">
-        <p class="thm-section-label">Curricular Design</p>
-        <h2 class="thm-section-title">성경이 성경을 해석하는 구속사적 짝 배치</h2>
-        <p class="text-[15.5px] sm:text-[16px] text-thm-body leading-[1.85] break-keep max-w-[740px]">
-          창세기부터 요한계시록까지 단순 나열하지 않고, 구약과 신약, 역사서와 지혜서·서신서를 신학적으로 짝지어 10년의 흐름 속에 유기적으로 배치했습니다.
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">10-Year Daily Bible Meditation</span>
+        <h1>10년 매일 성경 묵상</h1>
+        <p>
+          단편적인 구절 적용을 넘어 성경 전체의 문맥과 구속사적 흐름을 따라가는 10년 장기 묵상 커리큘럼입니다.
+          기존 9년 계획에서 분량을 보완해 10년 전체 계획표 기준으로 운영합니다.
         </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-9">
-          <div class="thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center gap-2 flex-wrap mb-3.5">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-accentTint text-thm-ink">레위기</span>
-              <svg class="w-4 h-4 text-thm-accent shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-sandTint text-thm-sandText border border-thm-sand/40">히브리서</span>
-            </div>
-            <p class="text-[13.5px] text-thm-body leading-[1.78] break-keep">
-              구약의 제사와 정결법, 속죄일의 그림자를 읽은 직후 영원한 대제사장이신 예수 그리스도의 단번의 제사를 통해 그 성취를 확인합니다.
-            </p>
-          </div>
-
-          <div class="thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center gap-2 flex-wrap mb-3.5">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-accentTint text-thm-ink">사사기</span>
-              <svg class="w-4 h-4 text-thm-accent shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-sandTint text-thm-sandText border border-thm-sand/40">룻기</span>
-            </div>
-            <p class="text-[13.5px] text-thm-body leading-[1.78] break-keep">
-              왕 없음의 비극과 반복되는 배교의 시대 직후, 흉년의 땅에서 피어난 하나님의 헤세드(인애)와 다윗 왕가의 서막을 마주합니다.
-            </p>
-          </div>
-
-          <div class="thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center gap-2 flex-wrap mb-3.5">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-accentTint text-thm-ink">열왕기상(솔로몬)</span>
-              <svg class="w-4 h-4 text-thm-accent shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-sandTint text-thm-sandText border border-thm-sand/40">잠언</span>
-            </div>
-            <p class="text-[13.5px] text-thm-body leading-[1.78] break-keep">
-              솔로몬의 성전 봉헌과 왕국의 서사 직후, 여호와를 경외하는 참된 지혜의 말씀을 일상의 자리와 연결해 묵상합니다.
-            </p>
-          </div>
-
-          <div class="thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center gap-2 flex-wrap mb-3.5">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-accentTint text-thm-ink">예레미야 · 애가</span>
-              <svg class="w-4 h-4 text-thm-accent shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-sandTint text-thm-sandText border border-thm-sand/40">에스겔</span>
-            </div>
-            <p class="text-[13.5px] text-thm-body leading-[1.78] break-keep">
-              예루살렘 함락의 슬픔과 새 언약의 약속을 거쳐, 포로지 바벨론에서 마른 뼈를 살리시고 새 성전을 보여주시는 하나님의 주권을 바라봅니다.
-            </p>
-          </div>
-
-          <div class="thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center gap-2 flex-wrap mb-3.5">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-accentTint text-thm-ink">사도행전</span>
-              <svg class="w-4 h-4 text-thm-accent shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-sandTint text-thm-sandText border border-thm-sand/40">데살로니가서 · 목회서신</span>
-            </div>
-            <p class="text-[13.5px] text-thm-body leading-[1.78] break-keep">
-              바울의 전도여행과 로마 압송의 역사적 맥락 바로 뒤에서 당시 교회를 향해 보낸 서신과 목회적 유언을 입체적으로 읽습니다.
-            </p>
-          </div>
-
-          <div class="thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center gap-2 flex-wrap mb-3.5">
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-accentTint text-thm-ink">요한복음</span>
-              <svg class="w-4 h-4 text-thm-accent shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-thm-sandTint text-thm-sandText border border-thm-sand/40">요한서신</span>
-            </div>
-            <p class="text-[13.5px] text-thm-body leading-[1.78] break-keep">
-              성육신하신 말씀의 복음을 깊이 묵상한 뒤, 빛과 사랑 안의 사귐으로 부르는 사도 요한의 서신으로 자연스럽게 이어갑니다.
-            </p>
-          </div>
+        <div class="btn-group">
+          <a href="assets/doc/devotion-sample.pdf" class="btn btn-primary">샘플 PDF 보기</a>
+          <a href="/seminar.html" class="btn btn-secondary">AI 세미나 안내</a>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 5. SECTION 3: 매일 묵상 7단계 구조와 복습 장치 (#ffffff)             -->
-    <!-- =================================================================== -->
-    <section id="structure" class="bg-white-section py-16 sm:py-22 scroll-mt-20">
-      <div class="max-w-[960px] mx-auto px-5 sm:px-8">
-        <p class="thm-section-label">Daily Architecture</p>
-        <h2 class="thm-section-title">수동적 읽기를 넘어, 본문을 직접 관찰하고 응답하는 7단계</h2>
-        <p class="text-[15.5px] sm:text-[16px] text-thm-body leading-[1.85] break-keep max-w-[760px]">
-          하루 25~30분 동안 독자가 해설만 읽고 지나치지 않도록, 도입·관찰에서 깊은 주해, 그리고 삶과 기도의 응답으로 이어지는 정교한 7단계 구조를 따릅니다.
-        </p>
-
-        <div class="space-y-5 mt-9">
-          <!-- ROW 1 -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            <div class="thm-card-surface p-5 sm:p-6">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-kicker text-[11.5px] font-bold tracking-wider text-thm-accentDark">STEP 01</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-thm-bgSub text-thm-accentDark">도입</span>
-              </div>
-              <h3 class="text-[16px] font-bold text-thm-ink mb-2">오늘의 본문</h3>
-              <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-                단락(페리코페)의 핵심을 담은 제목과 본문 범위(개역개정 기준)를 제시합니다.
-              </p>
-            </div>
-
-            <div class="thm-card-surface p-5 sm:p-6">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-kicker text-[11.5px] font-bold tracking-wider text-thm-accentDark">STEP 02</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-thm-bgSub text-thm-accentDark">흐름</span>
-              </div>
-              <h3 class="text-[16px] font-bold text-thm-ink mb-2">문맥 한 줄</h3>
-              <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-                오늘 본문이 성경 책 전체의 구속사적 흐름 속에서 어디에 놓여 있는지 1~2문장으로 짚어줍니다.
-              </p>
-            </div>
-
-            <div class="thm-card-surface p-5 sm:p-6">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-kicker text-[11.5px] font-bold tracking-wider text-thm-accentDark">STEP 03</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-thm-bgSub text-thm-accentDark">관찰</span>
-              </div>
-              <h3 class="text-[16px] font-bold text-thm-ink mb-2">본문 읽기</h3>
-              <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-                해설을 읽기 전에 독자가 본문을 직접 살피도록 돕는 핵심 관찰 질문 1~2개를 던집니다.
-              </p>
-            </div>
-          </div>
-
-          <!-- ROW 2 -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-            <div class="lg:col-span-8 rounded-[14px] bg-white border border-[#cbd9e8] border-l-4 border-l-thm-ink shadow-[0_6px_20px_rgba(27,42,74,0.08)] overflow-hidden flex flex-col justify-between">
-              <div class="bg-thm-bgSub border-b border-[#e1e8f0] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                  <span class="font-kicker text-xs font-bold tracking-wider text-thm-ink">STEP 04</span>
-                  <span class="text-thm-border" aria-hidden="true">|</span>
-                  <span class="text-xs font-semibold text-thm-accentDark">매일 묵상의 중심</span>
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-thm-ink text-white">핵심 주해</span>
-              </div>
-              <div class="p-5 sm:p-7 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 class="text-lg sm:text-[19px] font-bold text-thm-ink mb-2.5">깊이 파기</h3>
-                  <p class="text-[14.5px] text-thm-body leading-[1.82] break-keep">
-                    원어 해설(문법 지식 없이도 이해하도록 음역 → 의미 → 신학적 함의 순으로 설명), 역사·문화적 배경, 문학적 구조, 신학적 핵심을 결합한 충실한 본문 주해를 제공합니다.
-                  </p>
-                </div>
-                <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-[#edf2f7]">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-thm-accentTint text-thm-ink">
-                    <span class="w-1.5 h-1.5 rounded-full bg-thm-accent" aria-hidden="true"></span>
-                    원어 음역·의미·함의
-                  </span>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-thm-accentTint text-thm-ink">
-                    <span class="w-1.5 h-1.5 rounded-full bg-thm-accent" aria-hidden="true"></span>
-                    역사·문화 배경
-                  </span>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-thm-accentTint text-thm-ink">
-                    <span class="w-1.5 h-1.5 rounded-full bg-thm-accent" aria-hidden="true"></span>
-                    문학적 구조
-                  </span>
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-thm-accentTint text-thm-ink">
-                    <span class="w-1.5 h-1.5 rounded-full bg-thm-accent" aria-hidden="true"></span>
-                    신학적 핵심
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:col-span-4 rounded-[14px] bg-thm-bgSlate border-[1.5px] border-dashed border-[#cbd5e1] p-5 sm:p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="font-kicker text-[11.5px] font-bold tracking-wider text-thm-muted">STEP 05</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-thm-sandTint text-thm-sandText border border-thm-sand/50">선택 제공</span>
-                </div>
-                <h3 class="text-[16px] font-bold text-thm-ink mb-2">구속사 연결</h3>
-                <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-                  억지스러운 알레고리나 무리한 연결을 피하고, 본문 자체가 예수 그리스도와 구속사의 방향을 명확히 가리킬 때만 작성합니다.
-                </p>
-              </div>
-              <p class="text-xs text-thm-muted mt-4 pt-3 border-t border-dashed border-[#dce3ec]">
-                * 매일 필수 항목이 아닙니다.
-              </p>
-            </div>
-          </div>
-
-          <!-- ROW 3 -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-            <div class="thm-card-surface p-5 sm:p-6">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-kicker text-[11.5px] font-bold tracking-wider text-thm-accentDark">STEP 06</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-thm-bgSub text-thm-accentDark">적용</span>
-              </div>
-              <h3 class="text-[16px] font-bold text-thm-ink mb-2">오늘 내 삶</h3>
-              <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-                말씀의 진리를 오늘 나의 가정·일터·교회 자리로 가져오는 구체적인 적용 질문 1개를 제시합니다.
-              </p>
-            </div>
-
-            <div class="thm-card-surface p-5 sm:p-6">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-kicker text-[11.5px] font-bold tracking-wider text-thm-accentDark">STEP 07</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-thm-bgSub text-thm-accentDark">응답</span>
-              </div>
-              <h3 class="text-[16px] font-bold text-thm-ink mb-2">오늘의 기도</h3>
-              <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-                본문의 메시지에서 자연스럽게 흘러나오는 한 문장의 기도 방향을 담았습니다.
-              </p>
-            </div>
-          </div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>매일 7단계 묵상 구조</h2>
+          <p>본문 관찰부터 삶과 기도의 적용까지 흔들리지 않는 일관된 흐름으로 구성했습니다.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
-          <div class="rounded-[14px] bg-thm-bgWarm border border-thm-borderWarm p-5 sm:p-6 flex items-start gap-4">
-            <div class="w-11 h-11 rounded-xl bg-white border border-thm-borderWarm flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4.5" y="5" width="19" height="5" rx="1.5" fill="#f4f7fa" />
-                <rect x="4.5" y="12" width="19" height="5" rx="1.5" fill="#ffffff" />
-                <rect x="4.5" y="19" width="13" height="4.5" rx="1.5" stroke="#6690b9" />
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-[15.5px] font-bold text-thm-ink mb-1.5">
-                블록 정리 <span class="font-kicker text-xs font-semibold text-thm-muted ml-1">Block Review</span>
-              </h4>
-              <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-                각 권의 주요 단락(블록)을 마칠 때마다 지나온 본문의 흐름과 핵심 신학을 요약·정리하여 성도들이 큰 그림을 기억하도록 돕습니다.
-              </p>
-            </div>
-          </div>
-
-          <div class="rounded-[14px] bg-thm-bgSlate border border-thm-border p-5 sm:p-6 flex items-start gap-4">
-            <div class="w-11 h-11 rounded-xl bg-white border border-thm-border flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 5.5h12.5a3.5 3.5 0 0 1 3.5 3.5v13.5H9.5A3.5 3.5 0 0 0 6 26V5.5z" fill="#eef4f9" />
-                <path d="M10.5 11.5h7M10.5 15.5h5" stroke="#6690b9" />
-                <circle cx="20.5" cy="7.5" r="2" fill="#dd9d71" stroke="none" />
-              </svg>
-            </div>
-            <div>
-              <h4 class="text-[15.5px] font-bold text-thm-ink mb-1.5">
-                책 마무리 <span class="font-kicker text-xs font-semibold text-thm-muted ml-1">Book Synthesis</span>
-              </h4>
-              <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-                한 권의 묵상을 완주한 뒤 책 전체의 구조와 신학적 메시지를 종합적으로 정리합니다. <span class="text-thm-muted">(블록 정리와 책 마무리는 복습과 신학적 정리에 집중하기 위해 별도의 기도문을 두지 않습니다.)</span>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <a class="kaiec-bar mt-6" href="assets/docs/devotion-sample.pdf" target="_blank" rel="noopener">
-          <span class="kaiec-mark mark-accent" aria-hidden="true">SAMPLE</span>
-          <span class="kaiec-text">
-            <span class="kaiec-title">창세기 · 마가복음 매일묵상 실제 원고 샘플 확인하기</span>
-            <span class="kaiec-meta">7단계 구조와 원어 해설, 블록 정리가 실제 지면에 어떻게 구현되는지 바로 살펴보실 수 있습니다.</span>
-          </span>
-          <span class="kaiec-link">샘플 문서 보기 →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 6. SECTION 4: 교회와 소그룹에서의 활용 가이드 (#f7f6f3)               -->
-    <!-- =================================================================== -->
-    <section id="application" class="bg-warm-section py-16 sm:py-22 scroll-mt-20">
-      <div class="max-w-[960px] mx-auto px-5 sm:px-8">
-        <p class="thm-section-label">Ministry Application</p>
-        <h2 class="thm-section-title">10년 전권 완주부터 권별 소그룹 성경공부까지</h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
-          <div class="rounded-[14px] bg-white border border-thm-borderWarm p-6 sm:p-7 shadow-[0_2px_8px_rgba(27,42,74,0.03)] flex flex-col">
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="px-3 py-1 rounded-md text-xs font-bold bg-thm-accentTint text-thm-ink">Track A</span>
-              <svg class="w-10 h-10" viewBox="0 0 44 44" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="22" cy="22" r="14" fill="#f4f7fa" />
-                <path d="M22 12v10l6.5 3.8" stroke="#6690b9" stroke-width="2" />
-                <circle cx="22" cy="22" r="2.2" fill="#1b2a4a" stroke="none" />
-              </svg>
-            </div>
-            <h3 class="text-[18px] font-bold text-thm-ink mb-2.5 break-keep">10년 성경 전권 완주 트랙</h3>
-            <p class="text-[14.5px] text-thm-body leading-[1.82] break-keep">
-              교회 전체 또는 제자훈련 공동체가 월~토 주 6일 리듬으로 10년에 걸쳐 성경 66권 전체(2,675편)를 함께 걸어가는 장기 커리큘럼입니다. 쉼 없이 이어 읽으면 약 8년 7개월이 소요되며, 연평균 7주 안팎의 쉼·복습 주간을 두면 달력 10년에 맞춰 여유롭게 완주할 수 있습니다.
-            </p>
-          </div>
-
-          <div class="rounded-[14px] bg-white border border-thm-borderWarm border-l-[3px] border-l-thm-sand p-6 sm:p-7 shadow-[0_2px_8px_rgba(27,42,74,0.03)] flex flex-col">
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="px-3 py-1 rounded-md text-xs font-bold bg-thm-sandTint text-thm-sandText border border-thm-sand/40">Track B</span>
-              <svg class="w-10 h-10" viewBox="0 0 44 44" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="8" y="10" width="12" height="24" rx="2" fill="#f4f7fa" />
-                <rect x="24" y="10" width="12" height="10" rx="2" fill="#fdf3ec" stroke="#dd9d71" />
-                <rect x="24" y="24" width="12" height="10" rx="2" fill="#ffffff" stroke="#6690b9" />
-              </svg>
-            </div>
-            <h3 class="text-[18px] font-bold text-thm-ink mb-2.5 break-keep">권별 선택 성경공부 트랙</h3>
-            <p class="text-[14.5px] text-thm-body leading-[1.82] break-keep">
-              연차 경계와 상관없이 각 권이 독립적인 블록 정리와 책 마무리를 갖추고 있어, 교회의 목회적 필요와 성도들의 영적 상황에 맞춰 원하는 성경(예: 마가복음, 로마서, 레위기+히브리서 짝 과정 등)을 선택해 소그룹·장년 성경공부 교재로 바로 활용할 수 있습니다.
-            </p>
-          </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>본문 읽기</h3>
+            <p>당일 분량을 천천히 정독하며 문맥과 핵심어를 살핍니다.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>배경 이해</h3>
+            <p>역사적·문학적 맥락과 앞뒤 단락의 연결을 확인합니다.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>내용 관찰</h3>
+            <p>반복되는 표현, 대조, 인물과 사건의 전개를 정리합니다.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 04</span>
+            <h3>핵심 메시지</h3>
+            <p>저자의 의도에 비추어 본문이 전하는 중심 진리를 붙듭니다.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 05</span>
+            <h3>교리적 묵상</h3>
+            <p>성경 전체의 구속사적 흐름 안에서 하나님이 어떤 분이신지 묵상합니다.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 06</span>
+            <h3>삶의 적용</h3>
+            <p>오늘의 자리에서 구체적으로 순종할 한 가지를 정합니다.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 07</span>
+            <h3>마무리 기도</h3>
+            <p>묵상한 말씀에 근거해 짧은 기도로 하루를 시작하거나 마무리합니다.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 7. SECTION 5: 10년 성경 전권 커리큘럼 (#ffffff)                      -->
-    <!-- =================================================================== -->
-    <section id="curriculum" class="bg-white-section py-16 sm:py-22 scroll-mt-20">
-      <div class="max-w-[960px] mx-auto px-5 sm:px-8">
-        <p class="thm-section-label">10-Year Master Curriculum</p>
-        <h2 class="thm-section-title">성경 66권 연차별 상세 커리큘럼</h2>
-        <p class="text-[15.5px] sm:text-[16px] text-thm-body leading-[1.85] break-keep max-w-[780px]">
-          66권 1,189장 전권 실측 편수(총 2,675편 / 445.8주, v5 확정)를 반영한 10년 마스터 플랜입니다. 각 권 옆의 괄호 안 숫자는 매일묵상 편수이며, 연차 구분은 주제 흐름에 따른 권고안으로 연차별 탭을 선택하거나 성경 이름·키워드로 검색해 보실 수 있습니다.
-        </p>
-
-        <div id="curriculumControls" class="mt-8 rounded-[14px] bg-thm-bgSub border border-[#dce5ef] p-4 sm:p-5 space-y-4">
-          <div class="relative">
-            <label for="bookSearchInput" class="sr-only">성경 권명 또는 주제 검색</label>
-            <svg class="w-4 h-4 text-thm-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-            <input
-              id="bookSearchInput"
-              type="text"
-              autocomplete="off"
-              placeholder="성경 권명 또는 주제 검색 (예: 로마서, 언약, 제자도)..."
-              class="w-full rounded-[10px] bg-white border border-[#cbd9e8] pl-10 pr-10 py-2.5 text-sm text-thm-ink placeholder:text-[#8696a8] focus:outline-none focus:border-thm-accent focus:ring-2 focus:ring-thm-accent/20 transition-all"
-            />
-            <button
-              id="clearSearchBtn"
-              type="button"
-              aria-label="검색어 지우기"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-thm-muted hover:text-thm-ink hover:bg-thm-bgSub transition-colors"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          <div role="tablist" aria-label="연차 선택" class="flex flex-wrap items-center gap-2"></div>
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <h2>권별·블록별 정리와 복습</h2>
+          <p>매일 묵상으로 끝내지 않고, 숲을 보듯 흐름을 되짚을 수 있도록 설계했습니다.</p>
         </div>
 
-        <div id="searchStatusBar" class="hidden mt-4 flex items-center justify-between flex-wrap gap-2 px-4 py-2.5 rounded-lg bg-thm-accentTint border border-[#d1e1f0] text-xs sm:text-sm text-thm-ink">
-          <span id="searchStatusText" class="font-medium"></span>
-          <button id="resetSearchLink" type="button" class="font-semibold text-thm-accentDark hover:text-thm-ink underline underline-offset-2">
-            검색 초기화
-          </button>
-        </div>
-
-        <div id="curriculumContainer" class="mt-7 space-y-9" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 8. SECTION 6: 저작 과정, 참고 문헌 및 집필자 (#fafbfc)                -->
-    <!-- =================================================================== -->
-    <section id="process" class="bg-slate-section py-16 sm:py-22 scroll-mt-20">
-      <div class="max-w-[960px] mx-auto px-5 sm:px-8">
-        <p class="thm-section-label">Methodology &amp; Author</p>
-        <h2 class="thm-section-title">엄밀한 저작 과정과 검증된 자료 위에 세웁니다</h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-8">
-          <div class="relative thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center justify-between mb-3.5">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-thm-ink text-white font-kicker text-xs font-bold">01</span>
-              <svg class="hidden lg:block w-4 h-4 text-thm-accent/70" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-            </div>
-            <h3 class="text-[15.5px] font-bold text-thm-ink mb-2">단락 구조 설계</h3>
-            <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-              성경 각 권의 문학적·신학적 단락(페리코페)을 분석해 흐름을 끊지 않는 하루치 본문을 설계합니다.
-            </p>
-          </div>
-
-          <div class="relative thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center justify-between mb-3.5">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-thm-accent text-white font-kicker text-xs font-bold">02</span>
-              <svg class="hidden lg:block w-4 h-4 text-thm-accent/70" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-            </div>
-            <h3 class="text-[15.5px] font-bold text-thm-ink mb-2">복수 주석 교차 연구</h3>
-            <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-              BestCommentaries와 The Gospel Coalition(TGC) 추천 주석 중 로고스(Logos) 라이브러리로 직접 보유한 핵심 주석들을 교차 연구합니다.
-            </p>
-          </div>
-
-          <div class="relative thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center justify-between mb-3.5">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-thm-ink text-white font-kicker text-xs font-bold">03</span>
-              <svg class="hidden lg:block w-4 h-4 text-thm-accent/70" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
-              </svg>
-            </div>
-            <h3 class="text-[15.5px] font-bold text-thm-ink mb-2">본문 중심 집필</h3>
-            <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-              주석의 단순 나열을 피하고, 본문 관찰과 원어 핵심, 구속사적 통일성을 담아 매일 묵상을 집필합니다.
-            </p>
-          </div>
-
-          <div class="relative thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center justify-between mb-3.5">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-thm-accent text-white font-kicker text-xs font-bold">04</span>
-              <svg class="w-4 h-4 text-thm-accent" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4.5 10.5l3.5 3.5 7.5-8" />
-              </svg>
-            </div>
-            <h3 class="text-[15.5px] font-bold text-thm-ink mb-2">신학·문체 최종 검수</h3>
-            <p class="text-[13.5px] text-thm-body leading-[1.75] break-keep">
-              인용 구절과 학술 출처의 사실 검증, 개혁주의·침례교 교리 균형 및 가독성을 최종 점검합니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="mt-8 space-y-3">
-          <a class="kaiec-bar" href="/assets/docs/recommended-commentaries-66.pdf" target="_blank" rel="noopener">
-            <span class="kaiec-mark mark-award" aria-hidden="true">PDF</span>
-            <span class="kaiec-text">
-              <span class="kaiec-title">성경 66권 추천 주석 통합 목록 (전체 기준표)</span>
-              <span class="kaiec-meta">BestCommentaries · TGC 통합 559종 중 로고스(Logos) 직접 보유·참조 275종(구약 173 · 신약 102) 검증 기록 · 목회자 서재 구성 참고용</span>
-            </span>
-            <span class="kaiec-link">전체 목록 보기 →</span>
-          </a>
-
-          <a class="kaiec-bar" href="/about.html#standards">
-            <span class="kaiec-mark" aria-hidden="true">STD</span>
-            <span class="kaiec-text">
-              <span class="kaiec-title">The Helper Ministry 신학적 기준 및 3단계 주해 검증 원칙</span>
-              <span class="kaiec-meta">원문 주해부터 역사·비평 점검, 정경 통합에 이르는 상세 주해 워크플로우를 About 페이지에서 확인하실 수 있습니다.</span>
-            </span>
-            <span class="kaiec-link">검증 원칙 보기 →</span>
-          </a>
-        </div>
-
-        <div class="mt-8 rounded-[14px] bg-white border border-thm-border p-6 sm:p-8 shadow-[0_4px_12px_rgba(102,144,185,0.06)]">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="max-w-[600px] space-y-3">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-md font-kicker text-[11px] font-bold tracking-wider uppercase bg-thm-accentTint text-thm-accentDark">AUTHOR · 집필자</span>
-                <span class="text-xs font-medium text-thm-muted">The Helper Ministry 대표 · D.Min., M.Miss., M.Div.</span>
-              </div>
-              <h3 class="font-serif text-[22px] font-semibold text-thm-ink leading-snug">
-                이한 목사
-              </h3>
-              <p class="text-[14.5px] text-thm-body leading-[1.82] break-keep">
-                미국 남침례교(SBC) 배경의 개혁주의 침례교회 목회자로, Golden Gate Baptist Theological Seminary(M.Div., M.Miss.)와 Midwestern Baptist Theological Seminary(D.Min.)를 졸업했습니다. Baker Bookhouse Award in Theology(2015)를 수상했으며, 지역 교회 담임목회 10년 이상 및 신학교 강의를 거쳐 한국교회의 개혁과 건강한 제자훈련을 섬기고 있습니다.
-              </p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 lg:min-w-[235px] pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#edf2f7] lg:pl-7">
-              <a href="/about.html#leader" class="btn-primary-thm !text-[13.5px] !py-2.5 !px-4">
-                <span>대표 약력 · 신학적 기준 자세히 보기</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href="mailto:TheHelperMinistry@gmail.com" class="btn-outline-soft !text-[13.5px] !py-2.5 !px-4">
-                <span>이메일 문의</span>
-              </a>
-            </div>
-          </div>
+        <div class="grid-3">
+          <article class="info-card">
+            <h3>권별 커리큘럼</h3>
+            <p>각 성경 권의 구조와 주제를 10년 전체 계획표에 맞춰 균형 있게 배치했습니다.</p>
+          </article>
+          <article class="info-card">
+            <h3>블록 복습</h3>
+            <p>일정 단락을 마칠 때마다 핵심 흐름을 다시 점검해 단편적 기억을 방지합니다.</p>
+          </article>
+          <article class="info-card">
+            <h3>한 권 마무리 정리</h3>
+            <p>한 권을 완독한 뒤 전체 메시지와 적용점을 한눈에 정리합니다.</p>
+          </article>
         </div>
       </div>
     </section>
-
-    <!-- =================================================================== -->
-    <!-- 9. CONTACT SECTION (#eef4f9 matching about.html & index.html)       -->
-    <!-- =================================================================== -->
-    <section id="contact" class="contact-section">
-      <div class="max-w-[800px] mx-auto">
-        <h2 class="contact-title">Contact</h2>
-        <address>
-          <p class="mb-4">
-            10년 성경 전권 매일묵상 시리즈의 교회·소그룹 도입이나 자료 활용에 관해 궁금한 점이 있으시면 언제든 편하게 문의해 주세요.
-          </p>
-          <a href="mailto:TheHelperMinistry@gmail.com">TheHelperMinistry@gmail.com</a>
-        </address>
-        <div class="mt-7 flex items-center justify-center flex-wrap gap-3">
-          <a href="/about.html" class="btn-outline-soft">단체 및 신학적 기준 보기</a>
-          <a href="/seminar.html" class="btn-outline-soft">AI 세미나 안내</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- 10. FOOTER (.footer-clean managed by /assets/css/style.css)           -->
-  <!-- ===================================================================== -->
-  <footer class="footer-clean">
+  <footer class="site-footer">
     <div class="container">
-      <p>Copyright &copy; 2026 The Helper Ministry. All rights reserved.</p>
+      <p style="margin: 0;">© The Helper Ministry. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- SHARED SCRIPTS + CURRICULUM INTERACTIVITY                            -->
-  <!-- ===================================================================== -->
-  <script src="/assets/js/main.js"></script>
   <script>
     (function () {
-      'use strict';
+      const navList = document.querySelector(".custom-nav-list");
+      if (!navList) return;
 
-      const CURRICULUM_DATA = [
-        {
-          year: 1,
-          label: '1년차',
-          summary: '총 255편 / 42.5주',
-          theme: '언약의 시작 — 창조와 구속, 그리고 거룩',
-          books: [
-            {
-              title: '창세기',
-              count: '78편 · 13.0주',
-              testament: '구약',
-              desc: '창조와 타락, 족장 내러티브, 그리고 요셉을 통한 언약 보존의 여정을 다룹니다. 하나님이 세상을 어떻게 지으셨고 죄로 무너진 인류를 어떤 언약으로 붙드시는지를 추적하며, 성경 전체를 여는 구속사의 기초 문법을 탄탄히 세웁니다.'
-            },
-            {
-              title: '마가복음',
-              count: '60편 · 10.0주',
-              testament: '신약',
-              desc: '고난받는 종이신 메시아의 권위와 십자가, 즉각성의 서사를 생동감 있게 따라갑니다. 기적과 가르침을 넘어 제자도의 참된 대가가 무엇인지 묻는 본문을 통해, 예수 그리스도를 따르는 삶의 본질을 점검합니다.'
-            },
-            {
-              title: '출애굽기',
-              count: '70편 · 11.7주',
-              testament: '구약',
-              desc: '유월절 구원, 시내산 언약, 성막 설계와 하나님의 임재 영광 충만을 깊이 있게 살핍니다. 구원이 단순한 해방이 아니라 하나님을 예배하고 그분의 임재 안에 거하는 백성으로 빚어지는 과정임을 확인합니다.'
-            },
-            {
-              title: '레위기',
-              count: '47편 · 7.8주',
-              testament: '구약',
-              desc: '제사 제도, 정결법, 속죄일, 거룩한 삶의 윤리를 문맥에 따라 명쾌하게 풀어냅니다. 어렵고 낯설게 느껴지기 쉬운 율법 본문 속에서 거룩하신 하나님과 죄인 된 백성이 어떻게 화목하며 살아가는지를 배웁니다.'
-            }
-          ]
-        },
-        {
-          year: 2,
-          label: '2년차',
-          summary: '총 293편 / 48.8주',
-          theme: '율법의 완성자와 광야의 훈련',
-          books: [
-            {
-              title: '히브리서',
-              count: '35편 · 5.8주',
-              testament: '신약',
-              desc: '레위기 직후에 신학적 짝으로 배치하여, 더 좋은 대제사장이신 예수 그리스도와 영원한 단번의 제사를 대조적으로 조명합니다. 구약의 그림자가 그리스도 안에서 어떻게 성취되었는지를 깨달아 흔들리지 않는 믿음의 확신을 세웁니다.'
-            },
-            {
-              title: '마태복음(상)',
-              count: '64편 · 10.7주',
-              testament: '신약',
-              desc: '율법을 완성하러 오신 왕의 사역과 산상수훈, 하나님 나라의 원리를 묵상합니다(마 1:1–13:53). 구약의 약속이 성취된 메시아의 통치 아래 제자 공동체가 어떤 의와 성품으로 살아야 하는지를 다룹니다.'
-            },
-            {
-              title: '마태복음(하)',
-              count: '67편 · 11.2주',
-              testament: '신약',
-              desc: '십자가와 부활, 그리고 대위임령으로 여는 새 시대를 치밀하게 따라갑니다(마 13:54–28:20). 고난과 배척 속에서도 승리하시는 왕 되신 그리스도의 권위 아래 열방을 제자 삼는 교회의 사명을 확립합니다.'
-            },
-            {
-              title: '민수기',
-              count: '54편 · 9.0주',
-              testament: '구약',
-              desc: '시내산 진영 편성부터 광야 40년의 반역과 그 가운데서도 멈추지 않는 하나님의 신실하심을 추적합니다. 불신앙과 원망의 광야를 통과하는 오늘의 교회와 성도에게 순종과 인내의 훈련이 갖는 의미를 일깨웁니다.'
-            },
-            {
-              title: '신명기',
-              count: '73편 · 12.2주',
-              testament: '구약',
-              desc: '모압 평지에서 선포된 모세의 세 설교, 쉐마, 그리고 약속의 땅을 앞둔 언약 갱신의 말씀을 깊이 살핍니다. 율법이 차가운 규정이 아니라 하나님을 마음 다해 사랑하는 언약 백성의 응답임을 선명하게 보여줍니다.'
-            }
-          ]
-        },
-        {
-          year: 3,
-          label: '3년차',
-          summary: '총 250편 / 41.7주',
-          theme: '언약의 땅과 복음의 심장',
-          books: [
-            {
-              title: '로마서',
-              count: '68편 · 11.3주',
-              testament: '신약',
-              desc: '율법 외에 나타난 하나님의 한 의, 이신칭의, 그리고 성령 안의 삶을 논증의 흐름 그대로 따라갑니다. 죄의 보편성에서 시작해 칭의와 성화, 하나님의 주권적 선택과 교회의 실제 윤리까지 복음의 핵심 교리를 체계적으로 정립합니다.'
-            },
-            {
-              title: '여호수아',
-              count: '43편 · 7.2주',
-              testament: '구약',
-              desc: '가나안 정복 이야기, 열두 지파의 기업 분배, 세겜 언약을 통해 언약을 반드시 이루시는 하나님을 만납니다. 약속의 성취가 인간의 무력이 아니라 말씀에 대한 순종과 하나님의 전적인 은혜에 달려 있음을 확인합니다.'
-            },
-            {
-              title: '사사기',
-              count: '61편 · 10.2주',
-              testament: '구약',
-              desc: '반복되는 배교와 사사들의 구원, 그리고 왕 없음의 비극을 가감 없이 직면합니다. 세속화와 영적 타협이 공동체를 어떻게 무너뜨리는지 살피며, 인간 구원자의 한계를 넘어 참된 왕을 갈망하게 합니다.'
-            },
-            {
-              title: '룻기',
-              count: '17편 · 2.8주',
-              testament: '구약',
-              desc: '사사기 직후에 배치하여, 흉년의 땅에서 피어난 하나님의 헤세드(인애)와 다윗 왕가의 서막을 조명합니다. 어두운 시대 속에서도 신실한 평범한 이들의 삶을 통해 구속의 역사를 이어 가시는 하나님의 섭리를 묵상합니다.'
-            },
-            {
-              title: '사무엘상',
-              count: '61편 · 10.2주',
-              testament: '구약',
-              desc: '한나의 기도, 사무엘의 소명, 사울의 실패와 다윗의 기름 부음을 중심으로 왕정 시대의 문을 엽니다. 외모와 권력을 좇는 세상의 방식과 중심을 보시는 하나님의 통치 방식이 어떻게 충돌하는지를 깊이 살핍니다.'
-            }
-          ]
-        },
-        {
-          year: 4,
-          label: '4년차',
-          summary: '총 257편 / 42.8주',
-          theme: '왕정의 흥망과 지혜, 그리고 은혜의 역설',
-          books: [
-            {
-              title: '사무엘하',
-              count: '52편 · 8.7주',
-              testament: '구약',
-              desc: '다윗 언약, 왕국의 번영과 뼈아픈 범죄, 압살롬의 반역을 정직하게 마주합니다. 인간 왕의 연약함과 죄의 파괴력을 숨기지 않는 성경의 기록 속에서, 영원한 왕국을 약속하신 은혜의 언약을 붙듭니다.'
-            },
-            {
-              title: '열왕기상',
-              count: '53편 · 8.8주',
-              testament: '구약',
-              desc: '솔로몬의 성전 봉헌, 왕국의 분열, 그리고 엘리야와 바알의 갈멜산 대결을 다룹니다. 언약에 대한 충성이 무너질 때 화려한 번영도 어떻게 균열되는지 보며, 우상 숭배의 시대에 참 하나님을 증언하는 신앙을 배웁니다.'
-            },
-            {
-              title: '잠언',
-              count: '41편 · 6.8주',
-              testament: '구약',
-              desc: '솔로몬의 성전 내러티브 직후에 배치하여, 여호와 경외에서 출발하는 참된 지혜를 일상과 연결합니다. 말과 관계, 재물과 노동, 가정과 공동체의 구체적인 자리에서 복음적 분별력을 기르는 실천적 지혜를 훈련합니다.'
-            },
-            {
-              title: '갈라디아서',
-              count: '31편 · 5.2주',
-              testament: '신약',
-              desc: '다른 복음은 없다는 사도의 단호한 선포와 함께, 십자가의 자유와 성령의 열매를 깊이 묵상합니다. 율법주의와 방종이라는 양극단을 경계하며 오직 은혜와 믿음으로 서는 복음의 자유를 변증합니다.'
-            },
-            {
-              title: '야고보서',
-              count: '19편 · 3.2주',
-              testament: '신약',
-              desc: '시련 중의 인내와 행함으로 증명되는 온전한 믿음을 실제적인 삶의 언어로 풀어냅니다. 갈라디아서 직후에 읽음으로써 칭의와 성화의 균형을 잡고, 말과 행동이 일치하는 성숙한 제자도를 점검합니다.'
-            },
-            {
-              title: '열왕기하',
-              count: '61편 · 10.2주',
-              testament: '구약',
-              desc: '엘리사의 사역, 북이스라엘의 몰락, 남유다의 멸망과 포로기까지의 역사를 구속사적 관점으로 읽습니다. 끝내 회개하지 않은 왕국을 향한 공의의 심판 속에서도, 다윗의 등불을 끄지 않으시는 하나님의 신실함을 발견합니다.'
-            }
-          ]
-        },
-        {
-          year: 5,
-          label: '5년차',
-          summary: '총 310편 / 51.7주',
-          theme: '돌아온 백성, 세워지는 교회',
-          books: [
-            {
-              title: '고린도전서',
-              count: '60편 · 10.0주',
-              testament: '신약',
-              desc: '십자가의 지혜, 교회의 거룩과 은사, 그리고 부활의 영광을 통해 건강한 교회의 본질을 배웁니다. 분열, 성적 타락, 예배 무질서 등 현실 교회가 겪는 구체적인 문제들을 오직 십자가 복음으로 풀어가는 목회적 통찰을 얻습니다.'
-            },
-            {
-              title: '역대상·하',
-              count: '87편 · 14.5주',
-              testament: '구약',
-              desc: '다윗 가문과 성전 예배를 중심으로 이스라엘의 구속사를 새롭게 재조망합니다(대상 35편 · 대하 52편). 포로에서 돌아온 공동체에게 정체성과 소망을 불어넣었던 본문을 통해, 참된 예배와 말씀 회복이 공동체 갱신의 출발점임을 확인합니다.'
-            },
-            {
-              title: '에스라·느헤미야',
-              count: '47편 · 7.8주',
-              testament: '구약',
-              desc: '성전 재건, 율법 학사 에스라의 개혁, 성벽 완공과 언약 회복의 과정을 따라갑니다(스 22편 · 느 25편). 외적 재건이 반드시 말씀 교육과 회개, 언약적 헌신이라는 내적 개혁과 맞물려야 함을 목회적으로 적용합니다.'
-            },
-            {
-              title: '고린도후서',
-              count: '38편 · 6.3주',
-              testament: '신약',
-              desc: '위로의 하나님, 질그릇 속의 보배, 약함 속에서 온전해지는 그리스도의 능력을 묵상합니다. 세속적 성공 기준에 맞서 고난과 진실함으로 복음을 증언하는 참된 사역자와 성도의 영적 태도를 배웁니다.'
-            },
-            {
-              title: '에베소서',
-              count: '31편 · 5.2주',
-              testament: '신약',
-              desc: '창세 전의 선택과 만물을 통일하시는 그리스도의 몸된 교회의 영광을 웅장하게 조망합니다. 교리가 어떻게 교회 연합과 가정·일터의 거룩한 삶, 그리고 영적 전쟁으로 이어지는지를 한눈에 정리합니다.'
-            },
-            {
-              title: '골로새서',
-              count: '19편 · 3.2주',
-              testament: '신약',
-              desc: '옥중서신 묶음의 첫 권으로, 만물 위에 뛰어나신 그리스도의 충족성과 우월성을 선포합니다. 혼합주의와 거짓 영성의 유혹 앞에서 오직 그리스도 한 분만으로 충분하다는 확고한 신앙을 세웁니다.'
-            },
-            {
-              title: '빌레몬서',
-              count: '4편 · 0.7주',
-              testament: '신약',
-              desc: '옥중서신 묶음 안에서, 그리스도 안에서 형제 된 오네시모를 향한 바울의 중보를 살핍니다. 복음이 사회적 신분과 인간적 상처를 어떻게 용서와 화해의 공동체로 변혁시키는지 생생하게 보여줍니다.'
-            },
-            {
-              title: '빌립보서',
-              count: '24편 · 4.0주',
-              testament: '신약',
-              desc: '기쁨의 서신으로 불리며, 그리스도의 낮아지심과 고난 속에서도 멈추지 않는 복음의 진전을 다룹니다. 환경에 흔들리지 않는 그리스도 안의 기쁨과 겸손한 섬김, 푯대를 향한 성도의 경주를 격려합니다.'
-            }
-          ]
-        },
-        {
-          year: 6,
-          label: '6년차',
-          summary: '총 247편 / 41.2주',
-          theme: '약속하신 위로, 찾아오신 구주',
-          books: [
-            {
-              title: '이사야(상)',
-              count: '68편 · 11.3주',
-              testament: '구약',
-              desc: '거룩하신 왕, 심판과 임마누엘의 예언을 묵상합니다(사 1:1–39:8). 열방과 유다를 향한 하나님의 공의로운 심판 속에서도 꺼지지 않는 남은 자의 소망과 임마누엘의 약속을 붙듭니다.'
-            },
-            {
-              title: '이사야(하)',
-              count: '52편 · 8.7주',
-              testament: '구약',
-              desc: '고난받는 종과 새 하늘과 새 땅에 이르는 위로의 예언을 따라갑니다(사 40:1–66:24). 구약의 복음서라 불릴 만큼 선명하게 드러나는 메시아의 대속과 열방을 품으시는 하나님의 구원 경륜을 깊이 탐구합니다.'
-            },
-            {
-              title: '누가복음(상)',
-              count: '71편 · 11.8주',
-              testament: '신약',
-              desc: '잃어버린 자를 찾아 구원하러 오신 인자의 탄생과 갈릴리 사역을 세밀하게 살핍니다(눅 1:1–12:59). 가난한 자와 소외된 자, 이방인에게까지 열려 있는 하나님의 은혜와 성령의 역사를 만납니다.'
-            },
-            {
-              title: '누가복음(하)',
-              count: '56편 · 9.3주',
-              testament: '신약',
-              desc: '예루살렘 여정과 십자가·부활의 구속 서사를 깊이 묵상합니다(눅 13:1–24:53). 풍성한 비유와 수난 기록을 통해 죄인을 끝까지 찾으시고 성령으로 교회를 세우시는 주님의 은혜를 확신합니다.'
-            }
-          ]
-        },
-        {
-          year: 7,
-          label: '7년차',
-          summary: '총 223편 / 37.2주',
-          theme: '무너진 성전, 새 언약의 소망',
-          books: [
-            {
-              title: '예레미야(상)',
-              count: '63편 · 10.5주',
-              testament: '구약',
-              desc: '유다 말기의 준엄한 심판 경고와 다가올 새 언약의 약속을 따라갑니다(렘 1:1–25:38). 거짓 평안을 외치는 시대 속에서 외롭게 진리를 대언한 선지자의 눈물을 통해, 타협 없는 회개와 말씀의 권위를 붙듭니다.'
-            },
-            {
-              title: '예레미야(하)',
-              count: '59편 · 9.8주',
-              testament: '구약',
-              desc: '예루살렘 함락과 심판 너머에 예비된 회복의 약속을 다룹니다(렘 26:1–52:34). 모든 인간적 기반이 무너지는 절망의 한복판에서도 역사의 주권을 놓지 않으시는 하나님의 신실하심을 확인합니다.'
-            },
-            {
-              title: '예레미야애가',
-              count: '19편 · 3.2주',
-              testament: '구약',
-              desc: '파괴된 시온을 향한 깊은 슬픔과 그럼에도 아침마다 새로운 주의 성실을 고백하는 애가를 묵상합니다. 고난과 상실을 억지로 덮지 않고 하나님 앞에 정직히 탄식하며 소망을 되찾는 성경적 애도의 길을 배웁니다.'
-            },
-            {
-              title: '에스겔',
-              count: '82편 · 13.7주',
-              testament: '구약',
-              desc: '성전을 떠나시는 영광, 마른 뼈의 부활, 새 성전과 여호와 삼마(거기 계시는 하나님)의 환상을 풀어냅니다. 죄로 인해 무너진 백성에게 새 영과 새 마음을 부어 다시 살리시는 하나님의 전적인 주권과 회복을 바라봅니다.'
-            }
-          ]
-        },
-        {
-          year: 8,
-          label: '8년차',
-          summary: '총 256편 / 42.7주',
-          theme: '열방의 주권자, 땅끝으로 가는 교회',
-          books: [
-            {
-              title: '다니엘',
-              count: '29편 · 4.8주',
-              testament: '구약',
-              desc: '바벨론 궁정의 신앙과 세상 제국들을 꺾으시는 영원한 하나님 나라의 묵시를 깊이 묵상합니다. 세속 문화의 압박 속에서도 뜻을 정하여 신앙의 정절을 지키는 삶과, 역사의 결국을 다스리시는 주권자 하나님에 대한 확신을 심어줍니다.'
-            },
-            {
-              title: '에스더',
-              count: '17편 · 2.8주',
-              testament: '구약',
-              desc: '하나님의 이름이 직접 언급되지 않지만, 보이지 않는 하나님의 섭리와 민족의 역전적 구원을 선명하게 추적합니다. 우연처럼 보이는 일상과 위기의 순간들 이면에서 자기 백성을 지키시는 하나님의 숨은 손길을 신뢰하게 합니다.'
-            },
-            {
-              title: '사도행전',
-              count: '82편 · 13.7주',
-              testament: '신약',
-              desc: '오순절 성령 강림에서 로마까지, 땅끝으로 나아가는 복음의 행진을 따라갑니다. 부활하신 주님이 성령을 통해 교회를 세우시고 복음의 경계를 유대에서 이방으로 넓혀 가시는 선교의 본질을 배웁니다.'
-            },
-            {
-              title: '데살로니가전서',
-              count: '16편 · 2.7주',
-              testament: '신약',
-              desc: '환난 중의 믿음과 주의 재림 소망을 살핍니다. 복음을 기쁨으로 받아들인 젊은 교회를 향한 바울의 목회적 애정과, 다시 오실 주님을 기다리며 거룩함을 지키는 일상을 정립합니다.'
-            },
-            {
-              title: '데살로니가후서',
-              count: '9편 · 1.5주',
-              testament: '신약',
-              desc: '주의 날에 대한 바른 이해와 게으름에 대한 경계를 다룹니다. 종말에 대한 왜곡된 오해를 바로잡고, 인내와 성실한 노동으로 주님을 기다리는 성숙한 신앙을 세웁니다.'
-            },
-            {
-              title: '디모데전서',
-              count: '21편 · 3.5주',
-              testament: '신약',
-              desc: '교회의 직분과 질서, 바른 교훈의 보존을 묵상합니다. 복음의 진리를 지키는 교회의 기둥과 터로서 감독과 집사의 자격, 공예배와 경건의 훈련 원리를 확립합니다.'
-            },
-            {
-              title: '디도서',
-              count: '7편 · 1.2주',
-              testament: '신약',
-              desc: '그레데 교회의 질서와 선한 일에 힘쓰는 삶을 다룹니다. 바른 교훈이 반드시 거룩한 인격과 선한 행실로 열매 맺어야 함을 간결하고 힘 있게 선포합니다.'
-            },
-            {
-              title: '디모데후서',
-              count: '13편 · 2.2주',
-              testament: '신약',
-              desc: '맡은 것을 지키며 끝까지 가는 바울의 마지막 당부를 묵상합니다. 고난 속에서도 하나님의 말씀을 때를 얻든지 못 얻든지 전파하며 선한 싸움을 완주하도록 격려합니다.'
-            },
-            {
-              title: '호세아',
-              count: '23편 · 3.8주',
-              testament: '구약',
-              desc: '변함없는 하나님의 사랑과 돌아오라는 부름을 듣습니다. 배교하는 백성을 끝까지 포기하지 않으시는 언약적 사랑(헤세드)의 깊이와 참된 회개의 본질을 마주합니다.'
-            },
-            {
-              title: '요엘',
-              count: '9편 · 1.5주',
-              testament: '구약',
-              desc: '여호와의 날과 만민에게 부어 주시는 영의 약속을 살핍니다. 재앙 앞에서 옷이 아닌 마음을 찢고 회개할 때 회복과 성령 부으심으로 응답하시는 하나님을 바라봅니다.'
-            },
-            {
-              title: '아모스',
-              count: '18편 · 3.0주',
-              testament: '구약',
-              desc: '공의가 물 같이 흐르게 하라는 선포와 열방을 향한 심판을 묵상합니다. 형식적 예배와 사회적 불의를 준엄하게 꾸짖으시는 하나님의 공의 앞에서 교회의 책임을 점검합니다.'
-            },
-            {
-              title: '오바댜',
-              count: '4편 · 0.7주',
-              testament: '구약',
-              desc: '에돔의 교만에 대한 심판과 여호와께 속한 나라의 승리를 다룹니다. 형제의 고난을 외면하고 교만했던 자들을 심판하시며 자기 백성을 회복하시는 하나님의 주권을 확인합니다.'
-            },
-            {
-              title: '요나',
-              count: '8편 · 1.3주',
-              testament: '구약',
-              desc: '니느웨를 향한 하나님의 긍휼과 선지자의 마음을 대조적으로 살핍니다. 편협한 민족주의와 분노를 넘어 이방인까지 품으시는 하나님의 광대한 자비에 눈을 뜹니다.'
-            }
-          ]
-        },
-        {
-          year: 9,
-          label: '9년차',
-          summary: '총 301편 / 50.2주',
-          theme: '우리 가운데 오신 하나님, 나그네의 찬양과 산 소망',
-          books: [
-            {
-              title: '요한복음',
-              count: '84편 · 14.0주',
-              testament: '신약',
-              desc: '말씀이 육신이 되신 성육신의 신비, 일곱 표적과 \'에고 에이미(나는 ~이다)\' 선언, 참된 생명의 길을 깊이 파고듭니다. 예수 그리스도가 누구이신지를 깊이 알게 하여 영생과 인격적 연합으로 나아가게 합니다.'
-            },
-            {
-              title: '미가',
-              count: '15편 · 2.5주',
-              testament: '구약',
-              desc: '공의와 인자와 겸손, 베들레헴에서 오실 통치자에 대한 예언을 살핍니다. 타락한 지도자들을 심판하시며 마침내 다윗의 계보에서 영원한 목자를 일으키실 하나님의 약속을 붙듭니다.'
-            },
-            {
-              title: '나훔',
-              count: '7편 · 1.2주',
-              testament: '구약',
-              desc: '니느웨의 멸망과 자기 백성을 아시는 하나님을 묵상합니다. 포악한 제국의 영원해 보이는 권세도 반드시 무너지며, 환난 날에 여호와께서 피난처가 되심을 확인합니다.'
-            },
-            {
-              title: '하박국',
-              count: '9편 · 1.5주',
-              testament: '구약',
-              desc: '의인은 믿음으로 살리라는 핵심 선포와 함께, 질문에서 찬양으로 나아가는 신앙의 여정을 따라갑니다. 이해할 수 없는 현실 앞에서도 하나님 자체로 기뻐하는 깊은 신뢰를 배웁니다.'
-            },
-            {
-              title: '스바냐',
-              count: '9편 · 1.5주',
-              testament: '구약',
-              desc: '여호와의 날의 엄중한 심판과 남은 자를 향한 기쁨의 노래를 다룹니다. 정결하게 된 백성 가운데 거하시며 기쁨을 이기지 못하시는 하나님의 구원 사랑을 묵상합니다.'
-            },
-            {
-              title: '학개',
-              count: '8편 · 1.3주',
-              testament: '구약',
-              desc: '성전 재건에 대한 격려와 하나님의 영광을 살핍니다. 자신의 안위보다 하나님의 집을 먼저 세울 때 임하는 약속된 평강과 영광을 다시 확인합니다.'
-            },
-            {
-              title: '스가랴',
-              count: '29편 · 4.8주',
-              testament: '구약',
-              desc: '환상과 메시아 대망, 찔린 자를 바라보며 회개할 구속의 날을 깊이 탐구합니다. 포로 귀환 공동체의 소망을 넘어 십자가와 재림으로 완성될 하나님 나라를 조망합니다.'
-            },
-            {
-              title: '말라기',
-              count: '9편 · 1.5주',
-              testament: '구약',
-              desc: '언약에 신실하라는 촉구와 해 돋는 데서부터 지는 데까지 높임 받으실 여호와의 이름을 묵상합니다. 형식화된 예배를 깨뜨리고 구약의 마지막 장을 신약의 메시아 대망으로 연결합니다.'
-            },
-            {
-              title: '요한서신',
-              count: '21편 · 3.5주',
-              testament: '신약',
-              desc: '요한복음의 흐름 속에서 빛과 사랑 안의 사귐, 진리를 아는 지식을 점검합니다(요일 17편 · 요이 2편 · 요삼 2편). 참된 신앙의 세 표지인 바른 교리, 의로운 순종, 형제 사랑을 균형 있게 검증합니다.'
-            },
-            {
-              title: '베드로전서',
-              count: '16편 · 2.7주',
-              testament: '신약',
-              desc: '디아스포라 나그네들에게 주어진 산 소망을 묵상합니다. 세상 속에서 나그네로 살아가며 겪는 고난을 그리스도의 자취를 따르는 영광과 소망으로 이겨내는 법을 배웁니다.'
-            },
-            {
-              title: '베드로후서',
-              count: '11편 · 1.8주',
-              testament: '신약',
-              desc: '영적 거짓에 대한 단호한 경계와 주의 날의 약속을 다룹니다. 은혜와 그리스도를 아는 지식에서 자라가며 새 하늘과 새 땅을 바라보는 거룩한 삶을 권면합니다.'
-            },
-            {
-              title: '유다서',
-              count: '7편 · 1.2주',
-              testament: '신약',
-              desc: '믿음의 도를 위하여 힘써 싸우라는 강력한 권면을 듣습니다. 교회 안에 가만히 들어온 거짓 가르침을 분별하고, 사랑 안에서 자기를 지키며 영생에 이르도록 붙드시는 하나님을 찬양합니다.'
-            },
-            {
-              title: '시편(상)',
-              count: '76편 · 12.7주',
-              testament: '구약',
-              desc: '시편 1–72편(1·2권)을 중심으로 복 있는 사람의 길, 탄식과 찬양, 다윗의 시를 깊이 묵상합니다. 기쁨과 두려움, 절망과 감사 등 인간의 모든 감정을 하나님 앞에서 기도와 예배의 언어로 승화시키는 법을 익힙니다.'
-            }
-          ]
-        },
-        {
-          year: 10,
-          label: '10년차',
-          summary: '총 283편 / 47.2주',
-          theme: '고난과 헛됨을 지나, 완성될 하나님 나라',
-          books: [
-            {
-              title: '욥기',
-              count: '91편 · 15.2주',
-              testament: '구약',
-              desc: '까닭 없는 고난과 친구들과의 치열한 변론, 그리고 마침내 폭풍우 속에서 말씀하시는 하나님을 대면합니다. 인과응보라는 단순한 신앙 공식을 깨뜨리고, 이해할 수 없는 고난 앞에서도 창조주 하나님의 주권과 지혜를 경외하는 깊은 믿음으로 나아갑니다.'
-            },
-            {
-              title: '전도서',
-              count: '30편 · 5.0주',
-              testament: '구약',
-              desc: '해 아래의 모든 수고와 헛됨을 정직하게 통찰하며, 청년의 때에 창조주를 기억하라는 지혜를 전합니다. 유한한 인생과 세상의 허무에 갇히지 않고, 하나님을 경외하며 오늘 주신 일상을 선물로 누리는 복음적 세계관을 배웁니다.'
-            },
-            {
-              title: '아가',
-              count: '13편 · 2.2주',
-              testament: '구약',
-              desc: '죽음같이 강한 사랑의 노래를 통해 창조 질서 안의 부부 사랑과 그리스도와 교회의 연합을 깊이 묵상합니다. 억지스러운 알레고리를 경계하면서도 구속사적 언약 사랑의 아름다움을 건강하고 균형 있게 해석합니다.'
-            },
-            {
-              title: '시편(하)',
-              count: '92편 · 15.3주',
-              testament: '구약',
-              desc: '시편 73–150편(3·4·5권)에 담긴 아삽의 시, 성전에 올라가는 노래, 그리고 할렐루야 대미를 찬양의 호흡으로 따라갑니다. 악인의 형통에 대한 회의와 민족적 비극을 넘어, 마침내 모든 호흡 있는 자가 여호와를 찬양하는 영원한 예배로 나아갑니다.'
-            },
-            {
-              title: '요한계시록',
-              count: '57편 · 9.5주',
-              testament: '신약',
-              desc: '일곱 교회를 향한 편지, 어린 양의 보좌, 바벨론의 패망과 새 예루살렘으로 10년 여정의 대단원을 맺습니다. 난해한 상징에 매몰되지 않고 구약과 신약을 관통하는 구속사적 맥락 속에서, 고난받는 교회에 주어지는 궁극적 승리와 완성을 확신하게 합니다.'
-            }
-          ]
-        }
+      const items = [
+        { label: "Home", href: "/index.html" },
+        { label: "About", href: "/about.html" },
+        { label: "10-Year Bible", href: "/devotional.html" },
+        { label: "AI Seminar", href: "/seminar.html" }
       ];
 
-      let activeView = '1';
-      let searchQuery = '';
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function renderBookCard(book) {
-        const isOT = book.testament === '구약';
-        const testamentPill = isOT
-          ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#eef4f9] text-[#4a6e91]">구약</span>'
-          : '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#fdf3ec] text-[#9a5b32] border border-[#dd9d71]/40">신약</span>';
-
-        return `
-          <article class="thm-card-surface p-5 sm:p-6 flex flex-col">
-            <div class="flex items-center justify-between gap-3 flex-wrap mb-2.5">
-              <h4 class="text-[16.5px] font-bold text-thm-ink">
-                ${escapeHtml(book.title)}
-                <span class="text-[13.5px] font-semibold text-thm-muted ml-0.5">(${escapeHtml(book.count)})</span>
-              </h4>
-              ${testamentPill}
-            </div>
-            <p class="text-[14px] text-thm-body leading-[1.82] break-keep">
-              ${escapeHtml(book.desc)}
-            </p>
-          </article>
-        `;
-      }
-
-      function renderYearSection(yearObj, booksToRender) {
-        const cardsHtml = booksToRender.map((book) => renderBookCard(book)).join('');
-        const summaryHtml = yearObj.summary
-          ? `<span class="text-xs sm:text-[13px] font-semibold text-thm-accentDark sm:ml-auto shrink-0">${escapeHtml(yearObj.summary)}</span>`
-          : '';
-        return `
-          <div class="space-y-4">
-            <div class="rounded-[12px] bg-thm-bgSub border border-[#dce5ef] border-l-[3.5px] border-l-thm-ink px-5 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5">
-              <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-md bg-thm-ink text-white text-xs font-bold tracking-wide w-fit shrink-0">
-                ${escapeHtml(yearObj.label)}
-              </span>
-              <h3 class="font-serif text-[17px] sm:text-[18.5px] font-semibold text-thm-ink leading-snug break-keep">
-                ${escapeHtml(yearObj.theme)}
-              </h3>
-              ${summaryHtml}
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              ${cardsHtml}
-            </div>
-          </div>
-        `;
-      }
-
-      function renderTabs() {
-        const tabList = document.querySelector('#curriculumControls [role="tablist"]');
-        if (!tabList) return;
-
-        const isSearching = searchQuery.trim().length > 0;
-        let html = '';
-
-        CURRICULUM_DATA.forEach((item) => {
-          const isActive = !isSearching && activeView === String(item.year);
-          const classes = isActive
-            ? 'bg-thm-ink text-white border-thm-ink shadow-sm'
-            : 'bg-white text-thm-body border-[#dce5ef] hover:border-thm-accent hover:text-thm-ink';
-
-          html += `
-            <button
-              type="button"
-              role="tab"
-              aria-selected="${isActive ? 'true' : 'false'}"
-              data-year="${item.year}"
-              class="curriculum-tab px-3.5 py-2 rounded-lg text-[13.5px] font-semibold border transition-all cursor-pointer ${classes}"
-            >
-              ${item.label}
-            </button>
-          `;
-        });
-
-        const isAllActive = !isSearching && activeView === 'all';
-        const allClasses = isAllActive
-          ? 'bg-thm-ink text-white border-thm-ink shadow-sm'
-          : 'bg-white text-thm-accentDark border-[#b8cfe4] hover:bg-thm-accentTint hover:text-thm-ink';
-
-        html += `
-          <button
-            type="button"
-            role="tab"
-            aria-selected="${isAllActive ? 'true' : 'false'}"
-            data-year="all"
-            class="curriculum-tab sm:ml-auto px-3.5 py-2 rounded-lg text-[13.5px] font-semibold border transition-all cursor-pointer ${allClasses}"
-          >
-            전체 보기
-          </button>
-        `;
-
-        tabList.innerHTML = html;
-
-        tabList.querySelectorAll('.curriculum-tab').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeView = btn.getAttribute('data-year');
-            if (searchQuery.trim().length > 0) {
-              searchQuery = '';
-              const input = document.getElementById('bookSearchInput');
-              if (input) input.value = '';
-              toggleClearBtn();
-            }
-            renderTabs();
-            renderCurriculum();
-          });
-        });
-      }
-
-      function renderCurriculum() {
-        const container = document.getElementById('curriculumContainer');
-        const statusBar = document.getElementById('searchStatusBar');
-        const statusText = document.getElementById('searchStatusText');
-        if (!container) return;
-
-        const q = searchQuery.trim().toLowerCase();
-
-        if (q.length > 0) {
-          let totalMatches = 0;
-          let html = '';
-
-          CURRICULUM_DATA.forEach((yearObj) => {
-            const matchedBooks = yearObj.books.filter((book) => {
-              const haystack = `${book.title} ${book.testament} ${book.desc} ${yearObj.label} ${yearObj.theme}`.toLowerCase();
-              return haystack.includes(q);
-            });
-            if (matchedBooks.length > 0) {
-              totalMatches += matchedBooks.length;
-              html += renderYearSection(yearObj, matchedBooks);
-            }
-          });
-
-          if (statusBar && statusText) {
-            statusBar.classList.remove('hidden');
-            statusText.textContent = `"${searchQuery.trim()}" 검색 결과: ${totalMatches}개 권역이 일치합니다.`;
-          }
-
-          if (totalMatches === 0) {
-            container.innerHTML = `
-              <div class="rounded-[14px] bg-thm-bgSub border border-[#dce5ef] p-9 text-center">
-                <p class="text-[15.5px] font-bold text-thm-ink">일치하는 성경 권역이 없습니다.</p>
-                <p class="text-sm text-thm-body mt-1.5">다른 성경 이름이나 주제어(예: 로마서, 언약, 제자도, 시편)로 다시 검색해 보세요.</p>
-              </div>
-            `;
-          } else {
-            container.innerHTML = html;
-          }
-          return;
-        }
-
-        if (statusBar) statusBar.classList.add('hidden');
-
-        if (activeView === 'all') {
-          container.innerHTML = CURRICULUM_DATA
-            .map((yearObj) => renderYearSection(yearObj, yearObj.books))
-            .join('');
-        } else {
-          const targetYear = CURRICULUM_DATA.find((item) => String(item.year) === activeView) || CURRICULUM_DATA[0];
-          container.innerHTML = renderYearSection(targetYear, targetYear.books);
-        }
-      }
-
-      function toggleClearBtn() {
-        const clearBtn = document.getElementById('clearSearchBtn');
-        if (!clearBtn) return;
-        clearBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
-      }
-
-      function init() {
-        try {
-          document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-            anchor.addEventListener('click', function (e) {
-              const targetId = this.getAttribute('href');
-              if (!targetId || targetId === '#') return;
-              const targetEl = document.querySelector(targetId);
-              if (!targetEl) return;
-
-              e.preventDefault();
-              const header = document.getElementById('unified-header');
-              const offset = header ? header.offsetHeight + 12 : 80;
-              const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
-              window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-            });
-          });
-
-          renderTabs();
-          renderCurriculum();
-
-          const searchInput = document.getElementById('bookSearchInput');
-          const clearBtn = document.getElementById('clearSearchBtn');
-          const resetLink = document.getElementById('resetSearchLink');
-
-          if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-              searchQuery = e.target.value || '';
-              toggleClearBtn();
-              renderTabs();
-              renderCurriculum();
-            });
-          }
-
-          const resetSearch = () => {
-            searchQuery = '';
-            if (searchInput) {
-              searchInput.value = '';
-              searchInput.focus();
-            }
-            toggleClearBtn();
-            renderTabs();
-            renderCurriculum();
-          };
-
-          if (clearBtn) clearBtn.addEventListener('click', resetSearch);
-          if (resetLink) resetLink.addEventListener('click', resetSearch);
-        } catch (err) {
-          console.error('Page initialization error:', err);
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
+      const currentPath = window.location.pathname;
+      navList.innerHTML = items
+        .map((item) => {
+          const isCurrent =
+            currentPath === item.href ||
+            (item.href === "/index.html" && (currentPath === "/" || currentPath === ""));
+          return `<li><a href="${item.href}"${isCurrent ? ' aria-current="page"' : ""}>${item.label}</a></li>`;
+        })
+        .join("");
     })();
   </script>
 </body>
